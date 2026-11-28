@@ -1,0 +1,48 @@
+%%----------------------------------------------------------------------
+%% capitulos/cap3_teorema_representacion/sec3_3_teorema_representacion.tex
+%% Referencia base: [AR94, Sección 1.C, 1.46--1.48] | Objetivo específico 2
+%%----------------------------------------------------------------------
+\section{El Teorema de Representación y su dualidad}
+\label{sec:teorema_representacion}
+
+Reuniendo el funtor canónico de la Sección~\ref{sec:subcategorias_densas}, las clases de $\lambda$-ortogonalidad de la Sección~\ref{sec:clases_ortogonalidad} y las cocompletaciones $\lambda$-libres de la Sección~\ref{sec:cocompletaciones_libres}, se obtiene la caracterización estructural fundamental de las categorías localmente $\lambda$-presentables.
+
+\begin{theorem}[Teorema de Representación {\cite[Teorema~1.46]{AR94}}]
+\label{thm:representacion}
+Sea $\lambda$ un cardinal regular. Para toda categoría $\mathcal{K}$, las siguientes afirmaciones son equivalentes:
+\begin{compactenumi}
+    \item $\mathcal{K}$ es localmente $\lambda$-presentable;
+    \item $\mathcal{K}$ es equivalente a $\Cont{\lambda}{\mathcal{A}}$ para alguna categoría pequeña $\mathcal{A}$;
+    \item $\mathcal{K}$ es equivalente a una clase de $\lambda$-ortogonalidad en $\Sets^{\mathcal{A}}$ para alguna categoría pequeña $\mathcal{A}$;
+    \item $\mathcal{K}$ es equivalente a una subcategoría plena y reflexiva de $\Sets^{\mathcal{A}}$ cerrada bajo colímites $\lambda$-dirigidos para alguna categoría pequeña $\mathcal{A}$;
+    \item $\mathcal{K}$ es una cocompletación $\lambda$-libre de alguna categoría pequeña $\mathcal{A}$.
+\end{compactenumi}
+Más aún, en los incisos (ii)--(v) puede escogerse $\mathcal{A} = (\Pres{\lambda}{\mathcal{K}})^{\op}$.
+\end{theorem}
+
+\begin{proof}[Esquema de demostración]
+\textbf{(i) $\Rightarrow$ (ii):} Tomando $\mathcal{A}_0 = \Pres{\lambda}{\mathcal{K}}$, el funtor canónico $E\colon \mathcal{K} \to \Sets^{\mathcal{A}_0^{\op}}$ es pleno, fiel y preserva colímites $\lambda$-dirigidos (\Cref{prop:funtor_canonico}). Se demuestra que su imagen esencial coincide precisamente con $\Cont{\lambda}{\mathcal{A}_0^{\op}}$: todo objeto $EK$ preserva límites $\lambda$-pequeños porque $\mathcal{A}_0^{\op}$ es cerrada bajo ellos en $\mathcal{K}^{\op}$ (\Cref{prop:colim_lambda_peq}); recíprocamente, todo $H \in \Cont{\lambda}{\mathcal{A}_0^{\op}}$ resulta ser un colímite $\lambda$-filtrado de funtores representables, los cuales pertenecen a la imagen esencial de $E$.
+
+\textbf{(ii) $\Rightarrow$ (iii):} Por el \Cref{exm:ortogonalidad}(iv), $\Cont{\lambda}{\mathcal{A}^{\op}}$ se describe como $\orth{\mathcal{M}}$ en $\Sets^{\mathcal{A}^{\op}}$, donde los dominios de $\mathcal{M}$ son finitamente presentables y sus codominios son límites $\lambda$-pequeños de objetos representables, luego $\lambda$-presentables.
+
+\textbf{(iii) $\Rightarrow$ (iv) $\Rightarrow$ (i):} Consecuencia directa del \Cref{thm:caract_lambda_ortogonalidad}.
+
+\textbf{(ii) $\Leftrightarrow$ (v):} Se deduce inmediatamente de la \Cref{prop:yoneda_cocompletacion}(ii).
+\end{proof}
+
+\begin{remark}[Dualidad de Gabriel--Ulmer {\cite[Observación~1.46]{AR94}}]
+\label{rem:dualidad_gabriel_ulmer}
+Como consecuencia del \Cref{thm:representacion}, la categoría $\clcat{\lambda}$ de categorías pequeñas con límites $\lambda$-pequeños y funtores que preservan límites $\lambda$-pequeños es dualmente equivalente a la cuasicategoría $\lpcat{\lambda}$ de categorías localmente $\lambda$-presentables y funtores que preservan límites y colímites $\lambda$-dirigidos, mediante el funtor $R(\mathcal{A}) = \Cont{\lambda}{\mathcal{A}^{\op}}$.
+\end{remark}
+
+\begin{corollary}[Representación en estructuras relacionales {\cite[Corolario~1.47]{AR94}}]
+\label{cor:rep_relaciones}
+Una categoría es localmente $\lambda$-presentable si y solo si es equivalente a una subcategoría plena y reflexiva de $\Rel$ (para alguna signatura finitaria $\Sigma$) cerrada bajo colímites $\lambda$-dirigidos.
+\end{corollary}
+
+\begin{example}[Espacios de Banach como categoría localmente $\omega_1$-presentable {\cite[Ejemplo~1.48]{AR94}}]
+\label{exm:banach_lp}
+La categoría $\Ban$ de espacios de Banach complejos y contracciones lineales es localmente $\omega_1$-presentable. La demostración encaja $\Ban$ mediante el funtor bola unidad $U\colon \Ban \to \Tot$ en la categoría $\Tot$ de espacios totalmente convexos (una variedad $\omega$-aria de álgebras, por tanto localmente $\omega_1$-presentable), verificando que la subcategoría es reflexiva y cerrada bajo colímites $\omega_1$-dirigidos, y aplicando el \Cref{thm:caract_lambda_ortogonalidad}.
+\end{example}
+
+\pendiente{Completar en detalle la verificación de que el diagrama canónico $Y(\mathcal{A}_0) \downarrow H$ en (i) $\Rightarrow$ (ii) es $\lambda$-filtrado, y desarrollar la construcción explícita del reflector en el \Cref{exm:banach_lp} (espacios totalmente convexos, \cite{PR84}).}

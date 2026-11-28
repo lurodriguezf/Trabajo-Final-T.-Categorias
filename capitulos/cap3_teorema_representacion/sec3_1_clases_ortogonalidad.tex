@@ -1,0 +1,68 @@
+%%----------------------------------------------------------------------
+%% capitulos/cap3_teorema_representacion/sec3_1_clases_ortogonalidad.tex
+%% Referencia base: [AR94, Sección 1.C, 1.32--1.41] | Objetivo específico 2
+%%----------------------------------------------------------------------
+\section{Clases de $\lambda$-ortogonalidad y reflexión ortogonal}
+\label{sec:clases_ortogonalidad}
+
+El instrumento técnico central para demostrar el Teorema de Representación es la noción de \emph{clase de ortogonalidad pequeña}. Esta permite describir subcategorías definidas por condiciones de preservación de límites o por axiomas ecuacionales dentro de categorías localmente presentables.
+
+\begin{definition}[Ortogonalidad y clases de ortogonalidad {\cite[Definición~1.32]{AR94}}]
+\label{def:ortogonalidad}
+\begin{compactenumi}
+    \item Un objeto $K$ de $\mathcal{K}$ se dice \emph{ortogonal} a un morfismo $m\colon A \to A'$ si para todo morfismo $f\colon A \to K$ existe un único morfismo $f'\colon A' \to K$ tal que el siguiente triángulo conmuta:
+    \[
+        \begin{tikzcd}
+            A \arrow[r, label={$m$}] \arrow[d, swap, label={$f$}] & A' \arrow[dl, dashed, label={$f'$}] \\
+            K &
+        \end{tikzcd}
+    \]
+    \item Para cada clase $\mathcal{M}$ de morfismos en $\mathcal{K}$, denotamos por $\orth{\mathcal{M}}$ a la subcategoría plena de $\mathcal{K}$ formada por todos los objetos ortogonales a cada morfismo $m \in \mathcal{M}$. Si $\mathcal{M}$ es un conjunto (colección pequeña), $\orth{\mathcal{M}}$ se denomina \emph{clase de ortogonalidad pequeña}.
+\end{compactenumi}
+\end{definition}
+
+\begin{example}[{\cite[Ejemplos~1.33]{AR94}}]
+\label{exm:ortogonalidad}
+\begin{compactenumi}
+    \item Toda subcategoría plena, reflexiva y cerrada bajo isomorfismos de $\mathcal{K}$ es una clase de ortogonalidad (tome $\mathcal{M} = \{r_K \mid K \in \Ob{\mathcal{K}}\}$, las flechas de reflexión).
+    \item En $\Alg[2]$ (álgebras con una operación binaria), los semigrupos forman una clase de ortogonalidad pequeña respecto al cociente $F\{x,y,z\} \to F\{x,y,z\}/{\sim}$ que impone la asociatividad.
+    \item $\Pos$ es una clase de ortogonalidad pequeña en $\Gra$ (determinada por tres morfismos que codifican reflexividad, antisimetría y transitividad).
+    \item Dada una colección de diagramas $(D_i)_{i \in I}$ en una categoría pequeña $\mathcal{A}$ con conos compatibles $\sigma(D_i)$, los funtores $F\colon \mathcal{A} \to \Sets$ que envían cada $\sigma(D_i)$ en un cono límite en $\Sets$ forman una clase de ortogonalidad en $\Sets^{\mathcal{A}}$ dada por los morfismos canónicos $\hom(\lim D_i, -) \to \lim [\hom(D_i, -)]$.
+\end{compactenumi}
+\end{example}
+
+\begin{observation}[Clausura bajo límites {\cite[1.34]{AR94}}]
+\label{obs:ortogonal_limites}
+Toda clase de ortogonalidad $\orth{\mathcal{M}}$ en $\mathcal{K}$ es cerrada bajo límites en $\mathcal{K}$.
+\end{observation}
+
+El problema general de decidir si una clase de ortogonalidad arbitraria es reflexiva (el llamado \emph{problema de la subcategoría ortogonal}) depende de principios de cardinales grandes (\cite[Corolario~6.24]{AR94}). Sin embargo, las clases de ortogonalidad pequeñas en categorías localmente presentables siempre son reflexivas y localmente presentables.
+
+\begin{definition}[Clase de $\lambda$-ortogonalidad {\cite[Definición~1.35]{AR94}}]
+\label{def:lambda_ortogonalidad}
+Una subcategoría $\mathcal{A}$ de $\mathcal{K}$ es una \emph{clase de $\lambda$-ortogonalidad} si $\mathcal{A} = \orth{\mathcal{M}}$ para un conjunto $\mathcal{M}$ de morfismos cuyo dominio y codominio son objetos $\lambda$-presentables.
+\end{definition}
+
+En una categoría localmente presentable, toda clase de $\lambda$-ortogonalidad es de ortogonalidad pequeña, y recíprocamente toda clase de ortogonalidad pequeña es de $\lambda$-ortogonalidad para algún cardinal regular $\lambda$ suficientemente grande. Además, toda clase de $\lambda$-ortogonalidad es cerrada bajo colímites $\lambda$-dirigidos \cite[Proposición~1.35]{AR94}.
+
+\begin{theorem}[Construcción de la reflexión ortogonal {\cite[1.37 y Teorema~1.38]{AR94}}]
+\label{thm:construccion_reflexion}
+Sea $\mathcal{K}$ una categoría cocompleta y sea $\mathcal{M}$ un conjunto de morfismos en $\mathcal{K}$. Para cada objeto $K$ de $\mathcal{K}$, la construcción transfinita de la cadena $x_{i,j}\colon X_i \to X_j$ ($i \le j$), definida mediante $X_0 = K$, paso aislado por colímites de sumas amalgamadas y coigualadores asociados a $\mathcal{M}$, y paso límite por colímites de cadenas, se detiene en $\lambda$ pasos (es decir, $X_\lambda \in \orth{\mathcal{M}}$ y $x_{0,\lambda}\colon K \to X_\lambda$ es flecha de reflexión) siempre que $\orth{\mathcal{M}}$ sea una clase de $\lambda$-ortogonalidad.
+\end{theorem}
+
+\begin{theorem}[Caracterización de clases de $\lambda$-ortogonalidad {\cite[Teorema~1.39 y Corolario~1.40]{AR94}}]
+\label{thm:caract_lambda_ortogonalidad}
+Sea $\mathcal{K}$ una categoría localmente $\lambda$-presentable. Para una subcategoría plena $\mathcal{A}$ de $\mathcal{K}$, las siguientes condiciones son equivalentes:
+\begin{compactenumi}
+    \item $\mathcal{A}$ es una clase de $\lambda$-ortogonalidad en $\mathcal{K}$;
+    \item $\mathcal{A}$ es una subcategoría reflexiva de $\mathcal{K}$ cerrada bajo colímites $\lambda$-dirigidos.
+\end{compactenumi}
+Además, cualquiera de estas condiciones implica que $\mathcal{A}$ es localmente $\lambda$-presentable. En particular, toda clase de ortogonalidad pequeña de una categoría localmente presentable es localmente presentable.
+\end{theorem}
+
+\begin{example}[Inmersión de $\Sets^{\mathcal{A}}$ en estructuras relacionales {\cite[Ejemplo~1.41]{AR94}}]
+\label{exm:setsA_en_rel}
+Para toda categoría pequeña $\mathcal{A}$ existe una signatura binaria $\Sigma$ (con $S = \Ob{\mathcal{A}}$ y $\Sigma = \Mor{\mathcal{A}}$) tal que $\Sets^{\mathcal{A}}$ es equivalente a una clase de $\omega$-ortogonalidad en $\Rel$.
+\end{example}
+
+\pendiente{Desarrollar en detalle los diagramas de paso aislado (sumas amalgamadas y coigualadores) en la construcción transfinita 1.37 y completar las pruebas de los Teoremas~\ref{thm:construccion_reflexion} y \ref{thm:caract_lambda_ortogonalidad}.}

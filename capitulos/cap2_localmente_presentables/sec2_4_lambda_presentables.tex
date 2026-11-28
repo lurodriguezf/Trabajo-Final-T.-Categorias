@@ -1,0 +1,62 @@
+%%----------------------------------------------------------------------
+%% capitulos/cap2_localmente_presentables/sec2_4_lambda_presentables.tex
+%% Referencia base: [AR94, Sección 1.B, 1.13--1.22] | Objetivo específico 1
+%%----------------------------------------------------------------------
+\section{Cardinales regulares y categorías localmente $\lambda$-presentables}
+\label{sec:lambda_presentables}
+
+Así como en álgebra universal se pasa de operaciones finitarias a operaciones de aridad acotada por un cardinal $\lambda$, la noción de objeto finitamente presentable se generaliza reemplazando $\aleph_0$ por un \emph{cardinal regular} $\lambda$: un cardinal infinito que no puede expresarse como suma $\lambda = \sum_{i < \alpha} \lambda_i$ con $\alpha < \lambda$ y $\lambda_i < \lambda$ (por ejemplo, $\aleph_0$, $\aleph_1$ y todo cardinal sucesor $\aleph_{i+1}$ son regulares, mientras que $\aleph_\omega$ no lo es).
+
+\begin{definition}[Objetos y colímites $\lambda$-dirigidos {\cite[Definición~1.13 y 1.15]{AR94}}]
+\label{def:lambda_presentable}
+Sea $\lambda$ un cardinal regular.
+\begin{compactenumi}
+    \item Un poset $(I,\le)$ es \emph{$\lambda$-dirigido} si todo subconjunto de cardinalidad menor que $\lambda$ posee una cota superior en $I$. Los colímites de diagramas indexados por posets $\lambda$-dirigidos se llaman \emph{colímites $\lambda$-dirigidos}.
+    \item Un objeto $K$ de $\mathcal{K}$ es \emph{$\lambda$-presentable} si $\hom(K,-)\colon \mathcal{K} \to \Sets$ preserva colímites $\lambda$-dirigidos. Un objeto es \emph{presentable} si es $\lambda$-presentable para algún $\lambda$.
+    \item Un diagrama $D\colon \mathcal{D} \to \mathcal{K}$ es \emph{$\lambda$-pequeño} si $\mathcal{D}$ tiene menos de $\lambda$ morfismos.
+\end{compactenumi}
+\end{definition}
+
+El caso $\lambda = \aleph_0$ recupera exactamente los colímites dirigidos y los objetos finitamente presentables. Además, si $\lambda' \ge \lambda$ es otro cardinal regular, todo objeto $\lambda$-presentable es también $\lambda'$-presentable.
+
+\begin{example}[{\cite[Ejemplos~1.14]{AR94}}]
+\label{exm:lambda_presentables}
+\begin{compactenumi}
+    \item En $\Sets$, un conjunto es $\lambda$-presentable si y solo si tiene cardinalidad menor que $\lambda$ (en $\SetS{S}$, potencia $\# X < \lambda$).
+    \item En $\Rel$ para una signatura relacional $\lambda$-aria $\Sigma$, $A$ es $\lambda$-presentable si y solo si $\# |A| < \lambda$ y $\sum_{\sigma \in \Sigma} \card \sigma_A < \lambda$.
+    \item En la categoría $\Con$ de espacios de convergencia (subcategoría plena de $\Rel$ con un símbolo $\omega$-ario), un objeto es $\lambda$-presentable ($\lambda \ge \omega_1$) si y solo si su cardinalidad es menor que $\lambda$.
+    \item En $\wCPO$ (posets donde toda $\omega$-cadena creciente tiene supremo y funciones $\omega$-continuas), todo $\omega\text{CPO}$ finito es $\omega_1$-presentable y uno infinito es $\lambda$-presentable si y solo si su cardinalidad es menor que $\lambda$.
+    \item En $\CPO$, $\CSLat$ y $\Top$, ningún objeto no trivial (ni ningún espacio no discreto en $\Top$) es presentable para ningún $\lambda$.
+\end{compactenumi}
+\end{example}
+
+\begin{proposition}[{\cite[Proposición~1.16]{AR94}}]
+\label{prop:colim_lambda_peq}
+Todo colímite de un diagrama $\lambda$-pequeño de objetos $\lambda$-presentables es $\lambda$-presentable.
+\end{proposition}
+
+\begin{definition}[Categoría localmente $\lambda$-presentable {\cite[Definición~1.17]{AR94}}]
+\label{def:loc_lambda_presentable}
+Una categoría $\mathcal{K}$ es \emph{localmente $\lambda$-presentable} (con $\lambda$ un cardinal regular) si es cocompleta y posee un conjunto $\mathcal{A}$ de objetos $\lambda$-presentables tal que todo objeto de $\mathcal{K}$ es colímite $\lambda$-dirigido de objetos de $\mathcal{A}$. Una categoría es \emph{localmente presentable} si es localmente $\lambda$-presentable para algún cardinal regular $\lambda$.
+\end{definition}
+
+En una categoría localmente $\lambda$-presentable $\mathcal{K}$, los objetos $\lambda$-presentables forman una clase esencialmente pequeña; denotamos por $\Pres{\lambda}{\mathcal{K}}$ a cualquier conjunto fijado de representantes (visto como subcategoría plena y pequeña de $\mathcal{K}$) \cite[Observación~1.19]{AR94}.
+
+\begin{example}[{\cite[Ejemplos~1.18]{AR94}}]
+\label{exm:loc_lambda_presentables}
+La categoría $\wCPO$ es localmente $\omega_1$-presentable pero no localmente finitamente presentable. Asimismo, $\Rel$ es localmente $\lambda$-presentable si $\Sigma$ es una signatura $\lambda$-aria, y $\Con$ es localmente $\omega_1$-presentable. Por el contrario, $\CPO$, $\CSLat$ y $\Top$ no son localmente presentables.
+\end{example}
+
+\begin{theorem}[Criterio mediante generador fuerte {\cite[Teorema~1.20]{AR94}}]
+\label{thm:criterio_llp}
+Una categoría es localmente $\lambda$-presentable si y solo si es cocompleta y posee un generador fuerte formado por objetos $\lambda$-presentables.
+\end{theorem}
+
+De manera análoga al caso $\lambda = \aleph_0$, una categoría $\mathcal{D}$ es \emph{$\lambda$-filtrada} si toda subcategoría con menos de $\lambda$ morfismos tiene un cocono compatible en $\mathcal{D}$ \cite[Observación~1.21]{AR94}. Todo diagrama $\lambda$-filtrado admite un funtor cofinal desde un poset $\lambda$-dirigido, aunque el paso a cadenas (\Cref{cor:dirigidos_cadenas}) no se generaliza a $\lambda > \omega$.
+
+\begin{proposition}[Diagrama canónico $\lambda$-filtrado {\cite[Proposición~1.22]{AR94}}]
+\label{prop:canonico_lambda_filtrado}
+Para todo objeto $K$ de una categoría localmente $\lambda$-presentable $\mathcal{K}$, el diagrama canónico de $K$ respecto a $\Pres{\lambda}{\mathcal{K}}$ es $\lambda$-filtrado, y $K$ es su colímite canónico.
+\end{proposition}
+
+\pendiente{Desarrollar la prueba de la \Cref{prop:canonico_lambda_filtrado} usando la cofinalidad de un diagrama $\lambda$-dirigido dado en $\Pres{\lambda}{\mathcal{K}}$ dentro de $\comma{\Pres{\lambda}{\mathcal{K}}}{K}$, así como analizar el contraejemplo del Ejercicio~1.c sobre $\omega_1$-cadenas.}

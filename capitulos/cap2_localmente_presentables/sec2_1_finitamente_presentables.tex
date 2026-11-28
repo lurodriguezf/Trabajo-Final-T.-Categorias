@@ -1,0 +1,52 @@
+%%----------------------------------------------------------------------
+%% capitulos/cap2_localmente_presentables/sec2_1_finitamente_presentables.tex
+%% Referencia base: [AR94, Sección 1.A, 1.1--1.3] | Objetivo específico 1
+%%----------------------------------------------------------------------
+\section{Objetos finitamente presentables}
+\label{sec:finitamente_presentables}
+
+El punto de partida de la teoría de categorías localmente presentables generaliza la noción de \emph{elemento finito} (o \emph{compacto}) en un retículo algebraico: un elemento $a$ de un conjunto parcialmente ordenado $(K,\le)$ es finito si siempre que $a \le \bigvee D$ para un subconjunto dirigido $D \subseteq K$, existe $d \in D$ con $a \le d$. Al pasar de conjuntos ordenados a categorías generales, las uniones dirigidas se reemplazan por colímites dirigidos.
+
+\begin{definition}[Objeto finitamente presentable {\cite[Definición~1.1]{AR94}}]
+\label{def:obj_finitamente_presentable}
+Un objeto $K$ de una categoría $\mathcal{K}$ se denomina \emph{finitamente presentable} si su funtor hom covariante
+\[
+    \hom(K,-)\colon \mathcal{K} \longrightarrow \Sets
+\]
+preserva colímites dirigidos.
+
+Explícitamente, $K$ es finitamente presentable si y solo si para todo diagrama dirigido $D\colon (I,\le) \to \mathcal{K}$, todo cocono colímite $(D_i \xrightarrow{c_i} C)_{i \in I}$ y todo morfismo $f\colon K \to C$, existe $i \in I$ tal que:
+\begin{compactenumi}
+    \item $f$ se factoriza a través de $c_i$, esto es, $f = c_i \cdot g$ para algún morfismo $g\colon K \to D_i$; y
+    \item la factorización es esencialmente única: si $f = c_i \cdot g = c_i \cdot g'$, entonces existe $j \ge i$ en $I$ tal que $D(i \to j) \cdot g = D(i \to j) \cdot g'$.
+\end{compactenumi}
+\end{definition}
+
+\begin{example}[Ejemplos positivos y negativos {\cite[Ejemplos~1.2]{AR94}}]
+\label{exm:finitamente_presentables}
+\begin{compactenumi}
+    \item En $\Sets$, un conjunto $K$ es finitamente presentable si y solo si $K$ es finito. Análogamente, en $\SetS{S}$ (conjuntos $S$-ordenados), un objeto $X = (X_s)_{s \in S}$ es finitamente presentable si y solo si su potencia $\# X = \sum_{s \in S} \card X_s$ es finita.
+    \item En $\Pos$ (conjuntos parcialmente ordenados y funciones monótonas) y en $\Gra$ (grafos dirigidos), los objetos finitamente presentables son exactamente los finitos.
+    \item En $\Rel$ (estructuras relacionales de signatura finitaria $S$-ordenada $\Sigma$), una estructura $A$ es finitamente presentable si y solo si tiene finitos vértices ($\# |A| < \aleph_0$) y finitas aristas ($\sum_{\sigma \in \Sigma} \card \sigma_A < \aleph_0$).
+    \item En $\Grp$, un grupo $A$ es finitamente presentable si y solo si admite una presentación mediante finitos generadores y finitas relaciones en el sentido algebraico usual (por ejemplo, $(\Z,+)$ es finitamente presentable, pero $(\R,+)$ no lo es). De forma general, en toda variedad de álgebras finitarias, los objetos finitamente presentables coinciden con las álgebras finitamente presentadas.
+    \item En $\Aut$ (autómatas deterministas secuenciales), un autómata $(Q,I,O,q_0,\delta,\beta)$ es finitamente presentable si y solo si $Q$, $I$ y $O$ son finitos.
+    \item Para toda categoría pequeña $\mathcal{A}$, todo funtor representable $\hom(A,-)$ es finitamente presentable en $\Sets^{\mathcal{A}}$ (por el Lema de Yoneda, \Cref{lem:yoneda}).
+    \item \emph{Contraejemplos:} En $\CPO$ (posets dirigidamente completos y funciones continuas de Scott) ningún objeto no vacío es finitamente presentable; en $\CSLat$ (semirretículos completos) ningún objeto con más de un elemento lo es; y en $\Top$ un espacio es finitamente presentable si y solo si es finito y discreto.
+\end{compactenumi}
+\end{example}
+
+\begin{proposition}[Clausura bajo colímites finitos {\cite[Proposición~1.3]{AR94}}]
+\label{prop:colim_finito_fp}
+Todo colímite finito de objetos finitamente presentables en una categoría $\mathcal{K}$ es un objeto finitamente presentable. En particular, todo subobjeto escindido (o cociente escindido) de un objeto finitamente presentable es finitamente presentable.
+\end{proposition}
+
+\begin{proof}
+Sea $D\colon \mathcal{D} \to \mathcal{K}$ un diagrama finito con colímite $(Dd \xrightarrow{k_d} K)_{d \in \Ob{\mathcal{D}}}$ tal que cada $Dd$ es finitamente presentable, y sea $D^*\colon (I,\le) \to \mathcal{K}$ un diagrama dirigido con colímite $(D^*_i \xrightarrow{c_i} C)_{i \in I}$. Dado $f\colon K \to C$, cada $f \cdot k_d$ se factoriza por algún $c_{i(d)}$; al ser $\mathcal{D}$ finito e $I$ dirigido, existe una cota superior $i_0 \in I$ de todos los $i(d)$ y factorizaciones $f \cdot k_d = c_{i_0} \cdot g_d$. Para cada morfismo $\delta\colon d \to d'$ en $\mathcal{D}$ se igualan las factorizaciones mediante una nueva cota superior $i_1 \ge i_0$, obteniendo un cocono compatible sobre $D$ hacia $D^*_{i_1}$, el cual induce la factorización deseada $g\colon K \to D^*_{i_1}$. La unicidad esencial se deduce de manera análoga por finitud de $\Ob{\mathcal{D}}$.
+\end{proof}
+
+\begin{remark}[Subobjetos y cocientes no preservan finita presentabilidad {\cite[Observación~1.3]{AR94}}]
+\label{rem:cocientes_fp}
+A diferencia de los factores escindidos, ni un cociente ni un subobjeto (incluso regular) de un objeto finitamente presentable es necesariamente finitamente presentable; por ejemplo, el retículo libre en tres generadores contiene subretículos que no son finitamente presentables.
+\end{remark}
+
+\pendiente{Detallar las pruebas de los ítems (1), (4) y (7) del \Cref{exm:finitamente_presentables}, utilizando la descripción explícita de colímites dirigidos en $\Sets$ (Ejercicio~1.a de \cite{AR94}).}

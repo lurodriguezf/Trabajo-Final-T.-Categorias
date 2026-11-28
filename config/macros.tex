@@ -1,0 +1,140 @@
+%%----------------------------------------------------------------------
+%% config/macros.tex
+%% Macros para matemáticas puras y teoría de categorías
+%% Basados en la notación de Adámek & Rosický (1994) y el Proyecto
+%%----------------------------------------------------------------------
+
+% --- Conjuntos numéricos y cardinales ---
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Ord}{\mathbf{Ord}}
+\newcommand{\Card}{\mathbf{Card}}
+\DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\cf}{cf}
+\newcommand{\pow}[1]{\##1}
+
+% --- Delimitadores y conjuntos ---
+\newcommand{\Set}[2]{\left\{ #1 \;\middle\vert\; #2 \right\}}
+\newcommand{\pth}[1]{\mleft(#1\mright)}
+\newcommand{\brc}[1]{\left\{ #1 \right\}}
+\newcommand{\set}[1]{\brc{#1}}
+\newcommand{\cardin}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\ceil}[1]{\mleft\lceil #1 \mright\rceil}
+\newcommand{\floor}[1]{\mleft\lfloor #1 \mright\rfloor}
+\newcommand{\ds}{\displaystyle}
+
+% --- Categorías estándar ---
+\newcommand{\cat}[1]{\mathcal{#1}}
+\newcommand{\Cat}{\mathbf{Cat}}
+\newcommand{\CAT}{\mathbf{CAT}}
+\newcommand{\Sets}{\mathbf{Set}}
+\newcommand{\SetS}[1]{\mathbf{Set}^{#1}}
+\newcommand{\Grp}{\mathbf{Grp}}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\RMod}[1][R]{#1\text{-}\mathbf{Mod}}
+\newcommand{\VecK}[1][\R]{\mathbf{Vec}_{#1}}
+\newcommand{\Pos}{\mathbf{Pos}}
+\newcommand{\PosStar}{\mathbf{Pos}^*}
+\newcommand{\Gra}{\mathbf{Gra}}
+\newcommand{\Rel}[1][\Sigma]{\mathbf{Rel}\,#1}
+\newcommand{\Aut}{\mathbf{Aut}}
+\newcommand{\Top}{\mathbf{Top}}
+\newcommand{\CPO}{\mathbf{CPO}}
+\newcommand{\wCPO}{\omega\mathbf{CPO}}
+\newcommand{\CSLat}{\mathbf{CSLat}}
+\newcommand{\Frm}{\mathbf{Frm}}
+\newcommand{\Bool}{\mathbf{Bool}}
+\newcommand{\Alg}[1][2]{\mathbf{Alg}\,#1}
+\newcommand{\Con}{\mathbf{Con}}
+\newcommand{\Tot}{\mathbf{Tot}}
+\newcommand{\Ban}{\mathbf{Ban}}
+\newcommand{\Hil}{\mathbf{Hil}}
+\newcommand{\CompHaus}{\mathbf{CompHaus}}
+
+% --- Operadores categóricos ---
+\newcommand{\Ob}[1]{#1^{\mathrm{obj}}}
+\newcommand{\Mor}[1]{#1^{\mathrm{mor}}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\Hom}{Hom}
+\renewcommand{\hom}{\operatorname{hom}}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coim}{coim}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator*{\catlim}{l\acute{\imath}m}
+\DeclareMathOperator{\eq}{eq}
+\DeclareMathOperator{\coeq}{coeq}
+\DeclareMathOperator{\Lan}{Lan}
+\DeclareMathOperator{\Ran}{Ran}
+
+% --- Flechas, relaciones categóricas y adjunciones ---
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\epi}{\twoheadrightarrow}
+\newcommand{\incl}{\hookrightarrow}
+\newcommand{\adj}{\dashv}
+\newcommand{\isom}{\cong}
+\newcommand{\equivcat}{\simeq}
+\newcommand{\comma}[2]{#1 \downarrow #2}
+\newcommand{\yoneda}{Y}
+
+% --- Notación específica de Adámek & Rosický (Cap. 1) ---
+\newcommand{\Pres}[2]{\mathbf{Pres}_{#1}\,#2}
+\newcommand{\Cont}[2]{\mathbf{Cont}_{#1}\,#2}
+\newcommand{\sk}{\mathscr{S}}
+\newcommand{\Mod}[1]{\mathbf{Mod}\,#1}
+\newcommand{\Mods}[2]{\mathbf{Mod}(#1,#2)}
+\newcommand{\orth}[1]{#1^{\perp}}
+\newcommand{\lpcat}[1]{\mathbf{lp}_{#1}\text{-}\mathbf{CAT}}
+\newcommand{\clcat}[1]{\mathbf{c}_{#1}\text{-}\mathbf{Cat}}
+\newcommand{\ar}{\operatorname{ar}}
+
+% --- Enlaces y referencias compatibles con el Proyecto ---
+\newcommand{\HLink}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\newcommand{\HLinkSuffix}[3]{\hyperref[#2]{#1\ref*{#2}{#3}}}
+
+\newcommand{\figlab}[1]{\label{fig:#1}}
+\newcommand{\figref}[1]{\HLink{Figura}{fig:#1}}
+
+\newcommand{\thmlab}[1]{\label{theo:#1}}
+\newcommand{\thmref}[1]{\HLink{Teorema}{theo:#1}}
+
+\newcommand{\remlab}[1]{\label{rem:#1}}
+\newcommand{\remref}[1]{\HLink{Observación}{rem:#1}}
+
+\newcommand{\corlab}[1]{\label{cor:#1}}
+\newcommand{\corref}[1]{\HLink{Corolario}{cor:#1}}
+
+\newcommand{\deflab}[1]{\label{def:#1}}
+\newcommand{\defref}[1]{\HLink{Definición}{def:#1}}
+
+\newcommand{\exmlab}[1]{\label{exm:#1}}
+\newcommand{\exmref}[1]{\HLink{Ejemplo}{exm:#1}}
+
+\newcommand{\lemlab}[1]{\label{lemma:#1}}
+\newcommand{\lemref}[1]{\HLink{Lema}{lemma:#1}}
+
+\newcommand{\proplab}[1]{\label{proposition:#1}}
+\newcommand{\propref}[1]{\HLink{Proposición}{proposition:#1}}
+
+\newcommand{\eqlab}[1]{\label{equation:#1}}
+\newcommand{\Eqref}[1]{\HLinkSuffix{Ec.~(}{equation:#1}{)}}
+
+% --- Énfasis e indexación ---
+\definecolor{blue25emph}{rgb}{0, 0, 0.55}
+\newcommand{\emphind}[1]{\emph{#1}}
+\newcommand{\emphic}[2]{\textcolor{blue25emph}{\textbf{\emph{#1}}}}
+\newcommand{\emphi}[1]{\emphic{#1}{#1}}
+\definecolor{almostblack}{rgb}{0, 0, 0.3}
+\newcommand{\emphw}[1]{{\textcolor{almostblack}{\emph{#1}}}}
+
+% --- Notas de trabajo colaborativo (autores) ---
+\newcommand{\santiago}[1]{\todo[author=Santiago,inline,color=blue!20]{#1}}
+\newcommand{\ford}[1]{\todo[author=Luis Andrés,inline,color=red!20]{#1}}
+\newcommand{\sergio}[1]{\todo[author=Sergio,inline,color=green!20]{#1}}
+\newcommand{\pendiente}[1]{\todo[author=Por desarrollar,inline,color=yellow!25]{#1}}

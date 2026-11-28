@@ -1,0 +1,27 @@
+%%----------------------------------------------------------------------
+%% capitulos/cap4_propiedades_y_adjuntos/sec4_2_autodualidad_y_contraejemplos.tex
+%% Referencia base: [AR94, Sección 1.D, 1.64--1.65]
+%%----------------------------------------------------------------------
+\section{Obstrucción a la autodualidad y contraejemplos}
+\label{sec:autodualidad_contraejemplos}
+
+Una diferencia notable entre la completitud/cocompletitud general y la presentabilidad local radica en la ausencia de simetría autodual, salvo en el caso degenerado de los retículos completos. Este fenómeno permite descartar de inmediato la presentabilidad local de categorías de gran relevancia en topología y análisis funcional, como los espacios de Hilbert.
+
+\begin{theorem}[Teorema de autodualidad {\cite[Teorema~1.64]{AR94}}]
+\label{thm:autodualidad}
+Si $\mathcal{K}$ y su categoría dual $\mathcal{K}^{\op}$ son ambas localmente presentables, entonces $\mathcal{K}$ es equivalente a un retículo completo (esto es, $\card \hom(K,L) \le 1$ para todo par de objetos $K, L \in \Ob{\mathcal{K}}$).
+\end{theorem}
+
+\begin{proof}[Esquema de demostración]
+Basta probar que $\hom(K,K) = \{\id_K\}$ para todo objeto $K$ (aplicándolo luego a $K + K$ se concluye que dos flechas paralelas $K \rightrightarrows L$ deben coincidir). Escójase un cardinal regular $\lambda$ tal que $K$ sea $\lambda$-presentable y tanto $\mathcal{K}$ como $\mathcal{K}^{\op}$ sean localmente $\lambda$-presentables. Sea $I$ un conjunto de cardinalidad $\lambda$ con un elemento fijo $i_0 \in I$, y considérese el poset $\lambda$-dirigido $I^*$ de subconjuntos $J \subseteq I$ con $i_0 \in J$ y $\card J < \lambda$. Para cada $f\colon K \to K$, se construye un diagrama $\lambda$-dirigido $D$ con objetos $K^J$ ($J \in I^*$) y un cocono compatible de monomorfismos escindidos $m_J\colon K^J \to K^I$ que actúan como $\pi_j$ si $j \in J$ y como $f \cdot \pi_{i_0}$ si $j \in I \setminus J$. Aplicando el \Cref{prop:conmutacion_lim_colim} (Corolario~1.60) tanto a $\mathcal{K}$ como a $\mathcal{K}^{\op}$, se deduce que $m = \colim m_J$ es simultáneamente monomorfismo regular y epimorfismo, luego un isomorfismo. La $\lambda$-presentabilidad de $K$ hace que la diagonal $\Delta_I\colon K \to K^I$ se factorice por algún $m_J$; proyectando sobre una coordenada $j \in I \setminus J$ se obtiene $\id_K = f$.
+\end{proof}
+
+\begin{example}[Contraejemplos vía dualidad {\cite[Ejemplos~1.65]{AR94}}]
+\label{exm:contraejemplos_dualidad}
+\begin{compactenumi}
+    \item La categoría de espacios compactos de Hausdorff $0$-dimensionales no es localmente presentable, pues por dualidad de Stone su categoría dual es la categoría $\Bool$ de álgebras de Boole, que sí es localmente finitamente presentable.
+    \item A diferencia de $\Ban$ (\Cref{exm:banach_lp}), la categoría $\Hil$ de espacios de Hilbert y contracciones lineales \emph{no} es localmente presentable. En efecto, $\Hil$ es autodual ($\Hil \equivcat \Hil^{\op}$ mediante el funtor que envía cada contracción $f\colon A \to B$ en su adjunta $f^*\colon B \to A$), y claramente $\Hil$ no es equivalente a un poset.
+\end{compactenumi}
+\end{example}
+
+\pendiente{Detallar todas las identidades de proyecciones en la construcción de $m_J\colon K^J \to K^I$ dentro de la prueba del \Cref{thm:autodualidad}, y verificar los detalles de la equivalencia $\Hil \equivcat \Hil^{\op}$.}

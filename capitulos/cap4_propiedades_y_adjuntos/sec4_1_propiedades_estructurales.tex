@@ -1,0 +1,38 @@
+%%----------------------------------------------------------------------
+%% capitulos/cap4_propiedades_y_adjuntos/sec4_1_propiedades_estructurales.tex
+%% Referencia base: [AR94, Sección 1.D, 1.56--1.63]
+%%----------------------------------------------------------------------
+\section{Propiedades estructurales: cobuena potencia, conmutación y factorizaciones}
+\label{sec:propiedades_estructurales}
+
+A partir del Teorema de Representación (\Cref{thm:representacion}) ya sabemos que toda categoría localmente presentable es completa, cocompleta y tiene buena potencia \cite[1.56]{AR94}. En esta sección se establecen propiedades estructurales más finas: la estabilidad bajo categorías coma, la cobuena potencia, la conmutación de colímites $\lambda$-dirigidos con límites $\lambda$-pequeños y la existencia de sistemas de factorización.
+
+\begin{proposition}[Categorías coma de categorías localmente presentables {\cite[Proposición~1.57]{AR94}}]
+\label{prop:coma_lp}
+Si $\mathcal{K}$ es una categoría localmente $\lambda$-presentable, entonces para todo objeto $K \in \Ob{\mathcal{K}}$, las categorías coma $\comma{K}{\mathcal{K}}$ y $\comma{\mathcal{K}}{K}$ son localmente $\lambda$-presentables.
+\end{proposition}
+
+\begin{theorem}[Cobuena potencia {\cite[Teorema~1.58]{AR94}}]
+\label{thm:cobuena_potencia}
+Toda categoría localmente presentable tiene cobuena potencia (\emph{co-wellpowered}), es decir, cada objeto posee únicamente un conjunto de cocientes (salvo isomorfismo).
+\end{theorem}
+
+\begin{proof}[Esquema de demostración]
+Fijado un objeto $A \in \Ob{\mathcal{K}}$, se escoge un cardinal regular no numerable $\lambda$ tal que $\mathcal{K}$ sea localmente $\lambda$-presentable y $A$ sea $\lambda$-presentable. Para cualquier epimorfismo $f\colon A \to B$, se considera la categoría $\mathcal{D}(f)$ de factorizaciones de $f$ a través de objetos de $\Pres{\lambda}{\mathcal{K}}$, y se prueba que la subcategoría plena $\overline{\mathcal{D}(f)}$ formada por factorizaciones $f = m_i \cdot e_i$ donde $e_i$ es epimorfismo es cofinal en $\mathcal{D}(f)$ (construyendo una $\omega$-cadena mediante sumas amalgamadas iteradas de $e_i$ consigo mismo y usando que $\lambda > \aleph_0$). Como cada epimorfismo $e_i$ determina unívocamente a $m_i$, las categorías $\overline{\mathcal{D}(f)}$ forman un conjunto.
+\end{proof}
+
+\begin{proposition}[Conmutación de colímites y límites {\cite[Proposición~1.59 y Corolario~1.60]{AR94}}]
+\label{prop:conmutacion_lim_colim}
+En toda categoría localmente $\lambda$-presentable $\mathcal{K}$, los colímites $\lambda$-dirigidos conmutan con los límites $\lambda$-pequeños: para todo diagrama $D\colon I \times J \to \mathcal{K}$ con $(I,\le)$ un poset $\lambda$-dirigido y $J$ una categoría $\lambda$-pequeña, el morfismo canónico
+\[
+    c\colon \colim_{I} \catlim_{J} D_{i,j} \longrightarrow \catlim_{J} \colim_{I} D_{i,j}
+\]
+es un isomorfismo. En particular, tanto los monomorfismos como los monomorfismos regulares son estables bajo colímites $\lambda$-dirigidos.
+\end{proposition}
+
+\begin{proposition}[Factorizaciones y uniones $\lambda$-dirigidas {\cite[Proposiciones~1.61--1.63]{AR94}}]
+\label{prop:factorizaciones_lp}
+Toda categoría localmente presentable posee sistemas de factorización \emph{(epi fuerte, mono)} y \emph{(epi, mono fuerte)}. Además, en una categoría localmente $\lambda$-presentable, todo colímite $\lambda$-dirigido de monomorfismos (regulares) tiene un cocono colímite formado por monomorfismos (regulares), y toda unión $\lambda$-dirigida de subobjetos es un colímite $\lambda$-dirigido.
+\end{proposition}
+
+\pendiente{Completar el diagrama de sumas amalgamadas en la prueba del \Cref{thm:cobuena_potencia} y verificar la biyección explícita de la \Cref{prop:conmutacion_lim_colim} en $\Sets$ (y su transferencia a $\mathcal{K}$ vía el \Cref{thm:representacion}).}

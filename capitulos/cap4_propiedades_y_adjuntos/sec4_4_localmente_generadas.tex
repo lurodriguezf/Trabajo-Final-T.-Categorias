@@ -1,0 +1,37 @@
+%%----------------------------------------------------------------------
+%% capitulos/cap4_propiedades_y_adjuntos/sec4_4_localmente_generadas.tex
+%% Referencia base: [AR94, Sección 1.E, 1.67--1.72]
+%%----------------------------------------------------------------------
+\section{Categorías localmente generadas}
+\label{sec:localmente_generadas}
+
+Como complemento natural del Capítulo~1 de \cite{AR94}, en esta sección examinamos la caracterización alternativa de las categorías localmente presentables mediante \emph{objetos $\lambda$-generados} y uniones $\lambda$-dirigidas (colímites $\lambda$-dirigidos de monomorfismos), concepto a menudo más manejable que los colímites $\lambda$-dirigidos generales.
+
+\begin{definition}[Objeto $\lambda$-generado {\cite[Definición~1.67]{AR94}}]
+\label{def:lambda_generado}
+Sea $\lambda$ un cardinal regular. Un objeto $A$ de una categoría $\mathcal{K}$ se dice \emph{$\lambda$-generado} si $\hom(A,-)$ preserva colímites $\lambda$-dirigidos de monomorfismos.
+\end{definition}
+
+En $\Sets$, $\SetS{S}$, $\Pos$ y $\Rel$, los conceptos de objeto $\lambda$-presentable y $\lambda$-generado coinciden; en cambio, en una variedad finitaria de álgebras, un álgebra es $\lambda$-generada si y solo si tiene menos de $\lambda$ generadores en el sentido algebraico usual (por ejemplo, con infinitos símbolos constantes, ninguna álgebra finita de más de un elemento es finitamente presentable, pero sí puede ser finitamente generada) \cite[Ejemplos~1.68]{AR94}.
+
+\begin{proposition}[{\cite[Proposición~1.69]{AR94}}]
+\label{prop:lambda_generados_cocientes}
+En toda categoría localmente $\lambda$-presentable $\mathcal{K}$:
+\begin{compactenumi}
+    \item todo cociente fuerte de un objeto $\lambda$-generado es $\lambda$-generado;
+    \item todo objeto $\lambda$-generado es un cociente fuerte de un objeto $\lambda$-presentable.
+\end{compactenumi}
+En particular, los objetos $\lambda$-generados forman una clase esencialmente pequeña.
+\end{proposition}
+
+\begin{theorem}[Teorema de Generación Local {\cite[Teorema~1.70]{AR94}}]
+\label{thm:generacion_local}
+Una categoría $\mathcal{K}$ es localmente presentable si y solo si es cocompleta y existe un cardinal regular $\lambda$ junto con un conjunto $\mathcal{A}$ de objetos $\lambda$-generados tal que todo objeto de $\mathcal{K}$ es colímite $\lambda$-dirigido de sus subobjetos pertenecientes a $\mathcal{A}$.
+\end{theorem}
+
+\begin{remark}[Sobre el cardinal $\lambda$ y la definición de Gabriel--Ulmer {\cite[1.71--1.72]{AR94}}]
+\label{rem:gabriel_ulmer_generadas}
+El \Cref{thm:generacion_local} no afirma que $\mathcal{K}$ sea localmente $\lambda$-presentable para el mismo cardinal $\lambda$: \cite[Ejemplo~1.71]{AR94} exhibe una subcategoría reflexiva de $\Rel$ que satisface las hipótesis del teorema con $\lambda = \omega$, pero es localmente $\omega_1$-presentable sin ser localmente finitamente presentable. Asimismo, Gabriel y Ulmer \cite{GU71} definieron categoría localmente generada exigiendo además que todo objeto $\lambda$-generado tenga solo un conjunto de cocientes fuertes, condición que el \Cref{thm:generacion_local} logra evitar al restringirse a colímites $\lambda$-dirigidos de monomorfismos.
+\end{remark}
+
+\pendiente{Resumir los cinco pasos de la demostración de suficiencia del Teorema de Generación Local (\cite[pág.~54--56]{AR94}) y desarrollar el contraejemplo \cite[Ejemplo~1.71]{AR94} con $\lambda = \omega$.}

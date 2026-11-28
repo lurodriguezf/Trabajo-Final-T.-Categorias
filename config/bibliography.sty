@@ -1,0 +1,169 @@
+%%----------------------------------------------------------------------
+%% config/bibliography.sty
+%% Configuración de BibLaTeX / Biber para monografía en español
+%% Adaptado de styles/my_biblatex.sty del Proyecto
+%%----------------------------------------------------------------------
+
+\providecommand{\BibLatexMode}[1]{}
+\providecommand{\BibTexMode}[1]{#1}
+
+\ifx\UseBibLatex\undefined%
+  \renewcommand{\BibLatexMode}[1]{}
+  \renewcommand{\BibTexMode}[1]{#1}
+\else
+  \renewcommand{\BibLatexMode}[1]{#1}
+  \renewcommand{\BibTexMode}[1]{}
+\fi
+
+\BibLatexMode{%
+   \@ifpackageloaded{biblatex}{}%
+   {%
+      \usepackage[bibencoding=utf8,style=alphabetic,backend=biber,backref=false]{biblatex}%
+   }%
+   \ExecuteBibliographyOptions{%
+      maxnames = 40,%
+      maxalphanames = 4,%
+      maxcitenames = 3,%
+      minalphanames = 3,%
+      minnames = 1,%
+      giveninits = true,%
+      doi = false,%
+      url = false,%
+      isbn = false%
+   }
+
+   \renewbibmacro{in:}{}
+
+   \AtEveryBibitem{%
+      \ifentrytype{inproceedings}{%
+         \clearname{editor}%
+         \clearlist{editor}%
+         \clearfield{editor}%
+         \clearlist{publisher}%
+         \clearfield{series}%
+         \clearlist{location}%
+      }{}%
+   }%
+
+   \AtEveryCitekey{%
+      \ifentrytype{inproceedings}{%
+         \clearlist{publisher}%
+      }{}%
+      \clearname{editor}%
+      \clearlist{location}%
+   }%
+
+   \DeclareFieldFormat[inproceedings]{date}{}%
+   \DeclareFieldFormat[inproceedings]{pages}{págs.~#1, \printfield{year}}
+   \DeclareFieldFormat[inproceedings]{booktitle}{\mkbibemph{#1,\nopunct}}
+
+   \renewcommand*{\bibpagespunct}{\addspace}
+   \DeclareFieldFormat{journaltitle}{\mkbibemph{#1}\isdot}
+
+   \DeclareFieldFormat[article]{number}{No.~#1}%
+   \DeclareFieldFormat[article]{date}{}%
+   \DeclareFieldFormat[article]{pages}{págs.~#1, \printfield{year}}
+   \DeclareFieldFormat[article]{issue}{\nopunct#1}%
+   \renewbibmacro*{issue+date}{%
+      \iffieldundef{issue}{}%
+      {%
+         \printtext{\unspace}%
+         (\printfield{issue})%
+      }%
+      \iffieldundef{pages}%
+      {\addcomma%
+         \printfield{year}}%
+      {}%
+   }%
+
+   \renewcommand{\bibpagespunct}{%
+      \ifentrytype{article}{\addcolon}{\addcomma}\space%
+   }
+
+   \DeclareFieldFormat[article]{titlecase}{\MakeSentenceCase{#1}}
+   \DeclareFieldFormat[inproceedings]{titlecase}{\MakeSentenceCase{#1}}
+   \DeclareFieldFormat[incollection]{titlecase}{\MakeSentenceCase{#1}}
+   \DeclareFieldFormat[book]{titlecase}{{#1}}
+
+   \renewbibmacro*{journal}{%
+      \iffieldundef{journaltitle}{}{\printtext[journaltitle]{%
+            \printfield[myplain]{journaltitle}%
+            \setunit{\subtitlepunct}%
+            \printfield[myplain]{journalsubtitle}}}}
+   \DeclareFieldFormat{myplain}{#1}
+
+   \renewbibmacro*{booktitle}{%
+      \ifboolexpr{ test {\iffieldundef{booktitle}} and test {\iffieldundef{booksubtitle}} }{}{%
+         \printtext[booktitle]{%
+            \printfield[myplain]{booktitle}%
+            \setunit{\subtitlepunct}%
+            \printfield[myplain]{booksubtitle}}%
+         \newunit}%
+      \printfield{booktitleaddon}}
+
+   \renewbibmacro*{volume+number+eid}{%
+      \setunit*{\addcomma\addspace}%
+      \printfield{volume}%
+      \printfield{number}%
+      \setunit{\addcomma\space}%
+      \printfield{eid}%
+   }
+
+   \newbibmacro{string+doi}[1]{%
+      \iffieldundef{doi}{%
+         \iffieldundef{url}{%
+            #1%
+         }{%
+            \href{\thefield{url}}{#1}%
+         }%
+      }{%
+         \href{https://doi.org/\thefield{doi}}{#1}}%
+   }%
+
+   \DeclareFieldFormat*{title}{\usebibmacro{string+doi}{\mkbibemph{#1}}}
+   \renewcommand*{\multicitedelim}{\addcomma\space}
+
+   \DeclareFieldFormat[inproceedings]{title}{\usebibmacro{string+doi}{{#1}}}
+   \DeclareFieldFormat[article]{title}{\usebibmacro{string+doi}{{#1}}}
+   \DeclareFieldFormat[incollection]{title}{\usebibmacro{string+doi}{{#1}}}
+   \DeclareFieldFormat[book]{number}{No.~#1}%
+
+   \DeclareBibliographyDriver{book}{%
+      \usebibmacro{bibindex}%
+      \usebibmacro{begentry}%
+      \usebibmacro{author/editor+others/translator+others}%
+      \setunit{\printdelim{nametitledelim}}\newblock
+      \printtext[title]{%
+         \printfield[titlecase]{title}%
+         \setunit{\subtitlepunct}%
+         \printfield[titlecase]{subtitle}}%
+      \printfield{titleaddon}%
+      \setunit{\addcomma\space}%
+      \printfield{series}%
+      \setunit{\addcomma\space}%
+      \printfield{volume}%
+      \setunit{\addcomma\space}%
+      \printfield{number}%
+      \setunit{\addcomma\space}%
+      \printfield{pages}%
+      \setunit{\addcomma\space}%
+      \printlist{publisher}%
+      \setunit{\addcomma\space}%
+      \printdate%
+      \usebibmacro{finentry}}
+
+   \DeclareCiteCommand{\tcite}
+      {\usebibmacro{prenote}}
+      {\usebibmacro{citeindex}\usebibmacro{cite}}
+      {\multicitedelim}
+      {\usebibmacro{postnote}}
+
+   \DefineBibliographyStrings{spanish}{%
+      bibliography = {Bibliografía},
+      references   = {Bibliografía},
+   }
+}
+
+\BibTexMode{%
+   \newcommand{\tcite}[1]{\cite{#1}}
+}

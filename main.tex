@@ -1,0 +1,92 @@
+%%----------------------------------------------------------------------
+%% main.tex
+%% Documento maestro de la monografía:
+%%   Estudiando las Categorías Localmente Presentables
+%%----------------------------------------------------------------------
+\documentclass[12pt,letterpaper,oneside]{book}
+
+\input{config/preamble}
+\input{config/macros}
+
+\BibLatexMode{%
+   \addbibresource{bibliografia/referencias.bib}
+}
+
+\begin{document}
+
+% ======================================================================
+% MATERIAL PRELIMINAR (numeración romana)
+% ======================================================================
+\frontmatter
+
+\input{portada/portada}
+
+\tableofcontents
+\clearpage
+
+\chapter*{Introducción}
+\addcontentsline{toc}{chapter}{Introducción}
+\markboth{Introducción}{Introducción}
+\input{capitulos/cap0_introduccion/intro_motivacion}
+\input{capitulos/cap0_introduccion/estado_del_arte}
+\input{capitulos/cap0_introduccion/objetivos}
+
+% ======================================================================
+% CUERPO PRINCIPAL DE LA MONOGRAFÍA (numeración arábiga)
+% ======================================================================
+\mainmatter
+
+% --- Capítulo 1: Preliminares categóricos (AR94, Cap. 0) ---
+\chapter{Preliminares categóricos y el teorema de Freyd}
+\label{cap:preliminares}
+\input{capitulos/cap1_preliminares/sec1_1_conjuntos_diagramas}
+\input{capitulos/cap1_preliminares/sec1_2_morfismos_generadores}
+\input{capitulos/cap1_preliminares/sec1_3_yoneda_cofinalidad_freyd}
+
+% --- Capítulo 2: Categorías localmente presentables (AR94, 1.A y 1.B | Obj. 1) ---
+\chapter{Objetos y categorías localmente presentables}
+\label{cap:localmente_presentables}
+\input{capitulos/cap2_localmente_presentables/sec2_1_finitamente_presentables}
+\input{capitulos/cap2_localmente_presentables/sec2_2_colimites_dirigidos_filtrados}
+\input{capitulos/cap2_localmente_presentables/sec2_3_cat_loc_finit_presentables}
+\input{capitulos/cap2_localmente_presentables/sec2_4_lambda_presentables}
+\input{capitulos/cap2_localmente_presentables/sec2_5_subcategorias_densas}
+
+% --- Capítulo 3: Teorema de Representación (AR94, 1.C | Obj. 2) ---
+\chapter{El Teorema de Representación}
+\label{cap:representacion}
+\input{capitulos/cap3_teorema_representacion/sec3_1_clases_ortogonalidad}
+\input{capitulos/cap3_teorema_representacion/sec3_2_cocompletaciones_libres}
+\input{capitulos/cap3_teorema_representacion/sec3_3_teorema_representacion}
+\input{capitulos/cap3_teorema_representacion/sec3_4_esbozos_limites}
+
+% --- Capítulo 4: Propiedades y Teorema del Funtor Adjunto (AR94, 1.D y 1.E | Obj. 3) ---
+\chapter{Propiedades estructurales y el Teorema del Funtor Adjunto}
+\label{cap:propiedades_adjuntos}
+\input{capitulos/cap4_propiedades_y_adjuntos/sec4_1_propiedades_estructurales}
+\input{capitulos/cap4_propiedades_y_adjuntos/sec4_2_autodualidad_y_contraejemplos}
+\input{capitulos/cap4_propiedades_y_adjuntos/sec4_3_teorema_funtor_adjunto}
+\input{capitulos/cap4_propiedades_y_adjuntos/sec4_4_localmente_generadas}
+
+% --- Capítulo 5: Aplicaciones, ejemplos y conclusiones ---
+\chapter{Aplicaciones, ejemplos y conclusiones}
+\label{cap:aplicaciones_conclusiones}
+\input{capitulos/cap5_aplicaciones_y_conclusiones/sec5_1_ejemplos_aplicaciones}
+\input{capitulos/cap5_aplicaciones_y_conclusiones/sec5_2_conclusiones}
+
+% ======================================================================
+% MATERIAL FINAL (Bibliografía)
+% ======================================================================
+\backmatter
+
+\nocite{AR94,GU71,MP89,Law63,Ros11,Fre64,Mac98,AHS90}
+
+\BibTexMode{%
+   \bibliographystyle{alpha}
+   \bibliography{bibliografia/referencias}
+}
+\BibLatexMode{%
+   \printbibliography[heading=bibintoc,title={Bibliografía}]
+}
+
+\end{document}

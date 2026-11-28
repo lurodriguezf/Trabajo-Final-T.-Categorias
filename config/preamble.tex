@@ -1,0 +1,198 @@
+%%----------------------------------------------------------------------
+%% config/preamble.tex
+%% Plantilla base para monografía en matemáticas puras en español
+%%----------------------------------------------------------------------
+
+% --- Modo bibliográfico (comentar para usar BibTeX en lugar de BibLaTeX) ---
+\def\UseBibLatex{1}
+
+% --- Rutas locales para paquetes y estilos ---
+\makeatletter
+\def\input@path{{config/}{styles/}}
+\makeatother
+
+% --- Codificación, tipografía e idioma ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{microtype}
+
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\addto\captionsspanish{%
+   \renewcommand{\contentsname}{Tabla de contenidos}%
+   \renewcommand{\chaptername}{Capítulo}%
+   \renewcommand{\appendixname}{Apéndice}%
+   \renewcommand{\bibname}{Bibliografía}%
+}
+
+\usepackage[autostyle=true,spanish=spanish]{csquotes}
+
+% --- Diseño de página, encabezados y títulos ---
+\usepackage[letterpaper,top=2.8cm,bottom=2.8cm,left=3.0cm,right=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+   \fancyhf{}%
+   \fancyfoot[C]{\small\thepage}%
+   \renewcommand{\headrulewidth}{0pt}%
+}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}
+  {\chaptername\ \thechapter}{14pt}{\Huge}
+\titleformat{\section}
+  {\normalfont\Large\bfseries}
+  {\thesection.}{0.6em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}
+  {\thesubsection.}{0.6em}{}
+
+% --- Paquetes matemáticos fundamentales ---
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{mleftright}
+\usepackage{xspace}
+\usepackage{aliascnt}
+
+% --- Diagramas conmutativos y gráficos ---
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.markings}
+
+% --- Tablas, listas y colores ---
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage[inline]{enumitem}
+
+% --- Notas editoriales para trabajo colaborativo ---
+\setlength{\marginparwidth}{2.2cm}
+\usepackage[colorinlistoftodos,spanish]{todonotes}
+
+% --- Hipervínculos y referencias cruzadas ---
+\usepackage{hyperref}
+\hypersetup{%
+   unicode,
+   breaklinks,
+   colorlinks=true,
+   urlcolor=[rgb]{0.25,0.0,0.0},
+   linkcolor=[rgb]{0.5,0.0,0.0},
+   citecolor=[rgb]{0,0.2,0.445},
+   filecolor=[rgb]{0,0,0.4},
+   anchorcolor=[rgb]{0.0,0.1,0.2},
+   pdftitle={Estudiando las Categorías Localmente Presentables},
+   pdfauthor={Luis Andrés Rodríguez Florián, Santiago Quintana Camargo, Sergio Andrés Tamayo López},
+   pdfsubject={Teoría de Categorías}
+}
+\usepackage[spanish,nameinlink,noabbrev]{cleveref}
+
+% --- Numeración subordinada a la sección ---
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\numberwithin{equation}{section}
+
+% --- Entornos de teoremas en español (con aliascnt para cleveref) ---
+% Helper para compartir contador con theorem manteniendo nombres distintos en cleveref
+\newcommand{\newaliasedtheorem}[3]{%
+   \newaliascnt{#1}{theorem}%
+   \newtheorem{#1}[#1]{#2}%
+   \aliascntresetthe{#1}%
+   \crefname{#1}{#3}{#3s}%
+   \Crefname{#1}{#2}{#2s}%
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Teorema}[section]
+\crefname{theorem}{teorema}{teoremas}
+\Crefname{theorem}{Teorema}{Teoremas}
+
+\newaliasedtheorem{proposition}{Proposición}{proposición}
+\newaliasedtheorem{lemma}{Lema}{lema}
+\newaliasedtheorem{corollary}{Corolario}{corolario}
+\newaliasedtheorem{conjecture}{Conjetura}{conjetura}
+\newaliasedtheorem{claim}{Afirmación}{afirmación}
+\newaliasedtheorem{fact}{Hecho}{hecho}
+\newaliasedtheorem{observation}{Observación}{observación}
+\newaliasedtheorem{question}{Pregunta}{pregunta}
+\newaliasedtheorem{openproblem}{Problema abierto}{problema abierto}
+\newaliasedtheorem{assumption}{Supuesto}{supuesto}
+
+% Ajuste plurales irregulares en español para cleveref
+\Crefname{proposition}{Proposición}{Proposiciones}
+\crefname{proposition}{proposición}{proposiciones}
+\Crefname{claim}{Afirmación}{Afirmaciones}
+\crefname{claim}{afirmación}{afirmaciones}
+\Crefname{observation}{Observación}{Observaciones}
+\crefname{observation}{observación}{observaciones}
+
+\theoremstyle{definition}
+\newaliasedtheorem{definition}{Definición}{definición}
+\Crefname{definition}{Definición}{Definiciones}
+\crefname{definition}{definición}{definiciones}
+
+\newaliasedtheorem{notation}{Notación}{notación}
+\Crefname{notation}{Notación}{Notaciones}
+\crefname{notation}{notación}{notaciones}
+
+\newaliasedtheorem{example}{Ejemplo}{ejemplo}
+\newaliasedtheorem{counterexample}{Contraejemplo}{contraejemplo}
+\newaliasedtheorem{exercise}{Ejercicio}{ejercicio}
+\newaliasedtheorem{problem}{Problema}{problema}
+
+\theoremstyle{remark}
+\newaliasedtheorem{remark}{Observación}{observación}
+\Crefname{remark}{Observación}{Observaciones}
+\crefname{remark}{observación}{observaciones}
+
+\newtheorem*{remark*}{Observación}
+\newtheorem*{remarks*}{Observaciones}
+
+% Alias de entornos en español (para escribir indistintamente en español o inglés)
+\newenvironment{teorema}{\begin{theorem}}{\end{theorem}}
+\newenvironment{proposicion}{\begin{proposition}}{\end{proposition}}
+\newenvironment{lema}{\begin{lemma}}{\end{lemma}}
+\newenvironment{corolario}{\begin{corollary}}{\end{corollary}}
+\newenvironment{definicion}{\begin{definition}}{\end{definition}}
+\newenvironment{notacion}{\begin{notation}}{\end{notation}}
+\newenvironment{ejemplo}{\begin{example}}{\end{example}}
+\newenvironment{contraejemplo}{\begin{counterexample}}{\end{counterexample}}
+\newenvironment{observacion}{\begin{remark}}{\end{remark}}
+\newenvironment{ejercicio}{\begin{exercise}}{\end{exercise}}
+\newenvironment{afirmacion}{\begin{claim}}{\end{claim}}
+\newenvironment{demostracion}{\begin{proof}}{\end{proof}}
+
+% Personalización de demostraciones
+\renewcommand{\proofname}{Demostración}
+\renewcommand{\qedsymbol}{\rule{1.8mm}{1.8mm}}
+
+% --- Listas compactas (compatibles con el Proyecto) ---
+\newlist{compactenumA}{enumerate}{5}
+\setlist[compactenumA]{topsep=2pt,itemsep=1pt,partopsep=1pt,parsep=1pt,label=(\Alph*)}
+
+\newlist{compactenuma}{enumerate}{5}
+\setlist[compactenuma]{topsep=2pt,itemsep=1pt,partopsep=1pt,parsep=1pt,label=(\alph*)}
+
+\newlist{compactenumI}{enumerate}{5}
+\setlist[compactenumI]{topsep=2pt,itemsep=1pt,partopsep=1pt,parsep=1pt,label=(\Roman*)}
+
+\newlist{compactenumi}{enumerate}{5}
+\setlist[compactenumi]{topsep=2pt,itemsep=1pt,partopsep=1pt,parsep=1pt,label=(\roman*)}
+
+\newlist{compactitem}{itemize}{5}
+\setlist[compactitem]{topsep=2pt,itemsep=1pt,partopsep=1pt,parsep=1pt,label=\ensuremath{\bullet}}
+
+% --- Bibliografía ---
+\usepackage{config/bibliography}

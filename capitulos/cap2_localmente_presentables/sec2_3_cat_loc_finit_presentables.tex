@@ -1,0 +1,45 @@
+%%----------------------------------------------------------------------
+%% capitulos/cap2_localmente_presentables/sec2_3_cat_loc_finit_presentables.tex
+%% Referencia base: [AR94, Sección 1.A, 1.9--1.12] | Objetivo específico 1
+%%----------------------------------------------------------------------
+\section{Categorías localmente finitamente presentables}
+\label{sec:cat_loc_finit_presentables}
+
+\begin{definition}[Categoría localmente finitamente presentable {\cite[Definición~1.9]{AR94}}]
+\label{def:loc_finit_presentable}
+Una categoría $\mathcal{K}$ se denomina \emph{localmente finitamente presentable} si es cocompleta y existe un conjunto $\mathcal{A}$ de objetos finitamente presentables de $\mathcal{K}$ tal que todo objeto de $\mathcal{K}$ es colímite dirigido de un diagrama en $\mathcal{A}$ (considerada como subcategoría plena de $\mathcal{K}$).
+\end{definition}
+
+\begin{remark}[Reformulación equivalente {\cite[Observación~1.9]{AR94}}]
+\label{rem:reformulacion_lfp}
+La existencia del conjunto $\mathcal{A}$ en la \Cref{def:loc_finit_presentable} equivale a las dos condiciones siguientes:
+\begin{compactenumi}
+    \item todo objeto de $\mathcal{K}$ es colímite dirigido de objetos finitamente presentables; y
+    \item existe, salvo isomorfismo, únicamente un conjunto de objetos finitamente presentables.
+\end{compactenumi}
+En efecto, todo objeto finitamente presentable resulta ser un subobjeto escindido de algún objeto de $\mathcal{A}$, y $\mathcal{A}$ es un generador fuerte (luego $\mathcal{K}$ tiene buena potencia).
+\end{remark}
+
+\begin{example}[{\cite[Ejemplos~1.10 y 1.12]{AR94}}]
+\label{exm:lfp}
+\begin{compactenumi}
+    \item Las categorías $\Sets$, $\Pos$, $\Rel$, $\Grp$ y $\Aut$ son localmente finitamente presentables.
+    \item Toda variedad de álgebras finitarias (multivariadas/multiordenadas) es localmente finitamente presentable.
+    \item Para toda categoría pequeña $\mathcal{A}$, la categoría de funtores $\Sets^{\mathcal{A}}$ es localmente finitamente presentable (sus hom-funtores son finitamente presentables y forman un generador fuerte).
+    \item Un poset visto como categoría es localmente finitamente presentable si y solo si es un retículo completo algebraico.
+    \item Las categorías $\CPO$ y $\Top$ no son localmente finitamente presentables; la categoría de conjuntos finitos tampoco lo es por no ser cocompleta.
+\end{compactenumi}
+\end{example}
+
+El siguiente criterio simplifica notablemente la verificación de la presentabilidad local finita, reemplazando la representación explícita mediante colímites dirigidos por la existencia de un generador fuerte:
+
+\begin{theorem}[Criterio de local presentabilidad finita {\cite[Teorema~1.11]{AR94}}]
+\label{thm:criterio_lfp}
+Una categoría $\mathcal{K}$ es localmente finitamente presentable si y solo si es cocompleta y posee un generador fuerte formado por objetos finitamente presentables.
+\end{theorem}
+
+\begin{proof}[Esquema de demostración]
+La necesidad es inmediata a partir de la \Cref{def:loc_finit_presentable}. Para la suficiencia, sea $\mathcal{A}$ un generador fuerte de objetos finitamente presentables y sea $\overline{\mathcal{A}}$ la clausura de $\mathcal{A}$ bajo colímites finitos en $\mathcal{K}$. Por la \Cref{prop:colim_finito_fp}, $\overline{\mathcal{A}}$ es esencialmente pequeña y sus objetos son finitamente presentables. Para cada $K \in \Ob{\mathcal{K}}$, su diagrama canónico $D\colon \comma{\overline{\mathcal{A}}}{K} \to \mathcal{K}$ es filtrado, y el morfismo canónico $m\colon K^* = \colim D \to K$ resulta ser un monomorfismo (usando el coigualador de dos factorizaciones sobre un $A \in \overline{\mathcal{A}}$) y, al ser $\mathcal{A}$ generador fuerte, un isomorfismo.
+\end{proof}
+
+\pendiente{Completar todos los detalles del argumento de coigualadores y del diagrama conmutativo en la demostración del \Cref{thm:criterio_lfp} siguiendo \cite[pág.~18]{AR94}.}
