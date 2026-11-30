@@ -1,0 +1,40 @@
+%%----------------------------------------------------------------------
+%% capitulos/sec4_adjuntos_y_aplicacion/sec4_1_teorema_funtor_adjunto.tex
+%% Referencia base: [AR94, Teorema 1.66 y Ejercicio 1.o(1)] | Objetivo 3
+%%----------------------------------------------------------------------
+\subsection{El Teorema del Funtor Adjunto en categorías localmente presentables}
+\label{subsec:teorema_funtor_adjunto}
+
+Para presentar una demostración completamente autocontenida del Teorema~1.66 de \cite{AR94}, establecemos primero el criterio de reconocimiento de colímites $\lambda$-dirigidos en categorías localmente $\lambda_0$-presentables (\cite[Ejercicio~1.o(1)]{AR94}).
+
+\begin{lemma}[Criterio de colímites $\lambda$-dirigidos {\cite[Ejercicio~1.o(1)]{AR94}}]
+\label{lem:criterio_colim_dirigido}
+Sea $\mathcal{L}$ una categoría localmente $\lambda_0$-presentable y sea $D\colon (I,\le) \to \mathcal{L}$ un diagrama $\lambda$-dirigido con $\lambda \ge \lambda_0$. Un cocono compatible $(D_i \xrightarrow{c_i} C)_{i \in I}$ es colímite de $D$ si y solo si para todo objeto $\lambda_0$-presentable $L \in \Pres{\lambda_0}{\mathcal{L}}$ se cumplen:
+\begin{compactenumi}
+    \item todo morfismo $L \to C$ se factoriza a través de algún $c_i$; y
+    \item si $h, h'\colon L \to D_i$ satisfacen $c_i \cdot h = c_i \cdot h'$, existe $j \ge i$ tal que $D(i \to j) \cdot h = D(i \to j) \cdot h'$.
+\end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+La necesidad es inmediata por definición de $\lambda_0$-presentabilidad (y $\lambda \ge \lambda_0$). Para la suficiencia, sea $(D_i \xrightarrow{k_i} K)_{i \in I}$ el colímite de $D$ en $\mathcal{L}$, y sea $m\colon K \to C$ el único morfismo con $m \cdot k_i = c_i$ para todo $i \in I$. Como $\mathcal{A} = \Pres{\lambda_0}{\mathcal{L}}$ es una subcategoría densa (\Cref{prop:canonico_lambda_filtrado}), por la \Cref{prop:funtor_canonico}(i) el funtor canónico $E\colon \mathcal{L} \to \Sets^{\mathcal{A}^{\op}}$ es pleno y fiel, luego $m$ es isomorfismo si y solo si $Em\colon EK \to EC$ es isomorfismo natural, es decir, si y solo si $\hom(L, m)\colon \hom(L,K) \to \hom(L,C)$ es biyectiva para todo $L \in \mathcal{A}$. Ahora bien, $\hom(L,K) \isom \colim_i \hom(L, D_i)$ en $\Sets$, y por la caracterización de los colímites dirigidos en $\Sets$ (\cite[Ejercicio~1.a]{AR94}), las condiciones (i) y (ii) expresan precisamente la sobreyectividad y la inyectividad de $\hom(L, m)$.
+\end{proof}
+
+\begin{theorem}[Teorema del Funtor Adjunto {\cite[Teorema~1.66]{AR94}}]
+\label{thm:adjunto_lp}
+Un funtor $F\colon \mathcal{K} \to \mathcal{L}$ entre categorías localmente presentables es adjunto a derecha si y solo si $F$ preserva límites y colímites $\lambda$-dirigidos para algún cardinal regular $\lambda$.
+\end{theorem}
+
+\begin{proof}
+Sea $\lambda_0$ un cardinal regular tal que tanto $\mathcal{K}$ como $\mathcal{L}$ sean localmente $\lambda_0$-presentables (véase \cite[Observación~1.20]{AR94}: toda categoría localmente $\mu$-presentable es localmente $\mu'$-presentable para todo regular $\mu' \ge \mu$).
+
+\emph{($\Leftarrow$)} Supóngase que $F$ preserva límites y colímites $\lambda_1$-dirigidos. Por el \Cref{cor:completitud_lp}, $\mathcal{K}$ es completa; por el Teorema General de Freyd (\Cref{thm:freyd_general}), basta comprobar la condición del conjunto solución. Dado $L \in \Ob{\mathcal{L}}$, como todo objeto de $\mathcal{L}$ es presentable (\cite[1.20]{AR94}), existe un cardinal regular $\lambda \ge \max\{\lambda_0, \lambda_1\}$ tal que $L$ es $\lambda$-presentable en $\mathcal{L}$. Al ser $\mathcal{K}$ localmente $\lambda$-presentable, todo objeto $K \in \Ob{\mathcal{K}}$ es colímite $\lambda$-dirigido $(K_i \xrightarrow{h_i} K)_{i \in I}$ con $K_i \in \Pres{\lambda}{\mathcal{K}}$. Dado que $\lambda \ge \lambda_1$, $F$ preserva colímites $\lambda$-dirigidos, por lo que $(FK_i \xrightarrow{Fh_i} FK)_{i \in I}$ es colímite $\lambda$-dirigido en $\mathcal{L}$. Como $L$ es $\lambda$-presentable en $\mathcal{L}$, toda flecha $f\colon L \to FK$ se factoriza como $f = Fh_i \cdot f'$ para algún $i \in I$ y $f'\colon L \to FK_i$. Así, el conjunto de todas las flechas $L \to FK'$ con $K' \in \Pres{\lambda}{\mathcal{K}}$ constituye un conjunto solución para $L$.
+
+\emph{($\Rightarrow$)} Recíprocamente, sea $F$ adjunto a derecha de $G\colon \mathcal{L} \to \mathcal{K}$. Entonces $F$ preserva todos los límites. Para cada $L \in \Pres{\lambda_0}{\mathcal{L}}$, el objeto $GL \in \Ob{\mathcal{K}}$ es $\mu_L$-presentable para algún cardinal regular $\mu_L$. Como $\Pres{\lambda_0}{\mathcal{L}}$ es un conjunto pequeño, podemos escoger un cardinal regular $\lambda \ge \lambda_0$ mayor o igual que todos los $\mu_L$ ($L \in \Pres{\lambda_0}{\mathcal{L}}$), de modo que $GL$ es $\lambda$-presentable en $\mathcal{K}$ para todo $L \in \Pres{\lambda_0}{\mathcal{L}}$. Probaremos que $F$ preserva colímites $\lambda$-dirigidos. Sea $(D_i \xrightarrow{k_i} K)_{i \in I}$ un colímite $\lambda$-dirigido en $\mathcal{K}$. Por el \Cref{lem:criterio_colim_dirigido}, basta verificar que para todo $L \in \Pres{\lambda_0}{\mathcal{L}}$ el cocono $(FD_i \xrightarrow{Fk_i} FK)_{i \in I}$ satisface las condiciones (i) y (ii). Usando la adjunción $G \adj F$:
+\[
+    \frac{L \longrightarrow FK}{GL \longrightarrow K}
+    \qquad\text{y}\qquad
+    \frac{L \longrightarrow FD_i}{GL \longrightarrow D_i},
+\]
+la factorización de cualquier $f\colon L \to FK$ por algún $Fk_i$ equivale a la factorización de su transpuesta $\widetilde{f}\colon GL \to K$ por algún $k_i$, garantizada por la $\lambda$-presentabilidad de $GL$; análogamente, si $Fk_i \cdot h = Fk_i \cdot h'$, entonces $k_i \cdot \widetilde{h} = k_i \cdot \widetilde{h}'$, luego existe $j \ge i$ tal que $D(i \to j) \cdot \widetilde{h} = D(i \to j) \cdot \widetilde{h}'$, lo que por naturalidad de la adjunción da $FD(i \to j) \cdot h = FD(i \to j) \cdot h'$.
+\end{proof}

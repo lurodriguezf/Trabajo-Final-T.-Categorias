@@ -1,0 +1,37 @@
+%%----------------------------------------------------------------------
+%% capitulos/sec2_localmente_presentables/sec2_2_criterio_generador_fuerte.tex
+%% Referencia base: [AR94, 1.9--1.12, 1.17--1.20] | Objetivo 1
+%%----------------------------------------------------------------------
+\subsection{Categorías localmente \texorpdfstring{$\lambda$}{lambda}-presentables y criterio del generador fuerte}
+\label{subsec:criterio_generador_fuerte}
+
+\begin{definition}[Categoría localmente $\lambda$-presentable {\cite[1.9, 1.17]{AR94}}]
+\label{def:loc_lambda_presentable}
+Una categoría $\mathcal{K}$ se denomina \emph{localmente $\lambda$-presentable} ($\lambda$ cardinal regular) si es cocompleta y existe un conjunto $\mathcal{A}$ de objetos $\lambda$-presentables tal que todo objeto de $\mathcal{K}$ es colímite $\lambda$-dirigido de objetos de $\mathcal{A}$ (es decir, de un diagrama en $\mathcal{A}$ vista como subcategoría plena de $\mathcal{K}$). Se dice \emph{localmente presentable} si es localmente $\lambda$-presentable para algún $\lambda$ regular (y \emph{localmente finitamente presentable} si $\lambda = \aleph_0$).
+\end{definition}
+
+En una categoría localmente $\lambda$-presentable $\mathcal{K}$, la clase de todos los objetos $\lambda$-presentables es esencialmente pequeña: en efecto, si $K$ es $\lambda$-presentable y es colímite $\lambda$-dirigido $(D_i \xrightarrow{k_i} K)_{i \in I}$ con $D_i \in \mathcal{A}$, entonces $\id_K$ se factoriza por algún $k_i$, luego $K$ es subobjeto escindido de $D_i \in \mathcal{A}$, y $\mathcal{K}$ tiene buena potencia pues $\mathcal{A}$ es un generador fuerte \cite[1.9, 1.19]{AR94}. Denotamos por $\Pres{\lambda}{\mathcal{K}}$ a cualquier conjunto fijado de representantes (módulo isomorfismo) de los objetos $\lambda$-presentables de $\mathcal{K}$, considerado como subcategoría plena y pequeña.
+
+\begin{example}[{\cite[1.10, 1.12]{AR94}}]
+\label{exm:ejemplos_lfp}
+$\Sets$, $\Grp$, $\Pos$ y $\Gra$ son localmente finitamente presentables. Asimismo, para toda categoría pequeña $\mathcal{A}$, la categoría $\Sets^{\mathcal{A}}$ es localmente finitamente presentable, pues es cocompleta y los funtores representables $\hom(A,-)$ ($A \in \Ob{\mathcal{A}}$) forman un conjunto de objetos finitamente presentables que es generador fuerte. Por el contrario, $\Top$ y $\CPO$ no son localmente presentables (carecen de objetos presentables no triviales).
+\end{example}
+
+\begin{theorem}[Criterio del generador fuerte {\cite[Teoremas~1.11 y 1.20]{AR94}}]
+\label{thm:criterio_llp}
+Una categoría $\mathcal{K}$ es localmente $\lambda$-presentable si y solo si es cocompleta y posee un generador fuerte formado por objetos $\lambda$-presentables.
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) Si todo objeto $K$ es colímite $\lambda$-dirigido $(D_i \xrightarrow{k_i} K)_{i \in I}$ con $D_i \in \mathcal{A}$, las flechas $k_i$ forman un cocono colectivamente epimorfo extremal, luego $\mathcal{A}$ es generador fuerte.
+
+($\Leftarrow$) Sea $\mathcal{A}$ un generador fuerte de objetos $\lambda$-presentables en la categoría cocompleta $\mathcal{K}$, y sea $\overline{\mathcal{A}}$ la clausura de $\mathcal{A}$ bajo colímites $\lambda$-pequeños en $\mathcal{K}$. Por la \Cref{prop:colim_lambda_peq}, todos los objetos de $\overline{\mathcal{A}}$ son $\lambda$-presentables, y $\overline{\mathcal{A}}$ es esencialmente pequeña. Por el \Cref{thm:filtrado_a_dirigido}, basta probar que todo $K \in \Ob{\mathcal{K}}$ es colímite $\lambda$-filtrado de objetos de $\overline{\mathcal{A}}$.
+
+Para $K \in \Ob{\mathcal{K}}$, considérese el diagrama canónico $D\colon \comma{\overline{\mathcal{A}}}{K} \to \mathcal{K}$, el cual es $\lambda$-filtrado porque $\overline{\mathcal{A}}$ es cerrada bajo colímites $\lambda$-pequeños. Sea $K^* = \colim D$ con flechas colímite $f^*\colon A \to K^*$ para cada $f\colon A \to K$ en $\comma{\overline{\mathcal{A}}}{K}$, y sea $m\colon K^* \to K$ el único morfismo tal que $m \cdot f^* = f$ para todo $f$. Como $\mathcal{A}$ es generador fuerte y toda flecha desde $\mathcal{A}$ hacia $K$ se factoriza por $m$, basta probar que $m$ es monomorfismo para concluir que $m$ es isomorfismo.
+
+Sean $p, q\colon B \to K^*$ con $m \cdot p = m \cdot q$. Al ser $\mathcal{A}$ generador, basta verificar $p = q$ para $B \in \mathcal{A}$. Como $B$ es $\lambda$-presentable y $D$ es $\lambda$-filtrado, existen $f\colon A \to K$ en $\comma{\overline{\mathcal{A}}}{K}$ y $p', q'\colon B \to A$ tales que $p = f^* \cdot p'$ y $q = f^* \cdot q'$. Sea $c\colon A \to C$ el coigualador de $p'$ y $q'$ en $\mathcal{K}$. Puesto que $A, B \in \overline{\mathcal{A}}$ y $\overline{\mathcal{A}}$ es cerrada bajo colímites finitos ($\le \lambda$-pequeños), tenemos $C \in \overline{\mathcal{A}}$. Como $f \cdot p' = m \cdot p = m \cdot q = f \cdot q'$, existe un único $g\colon C \to K$ con $f = g \cdot c$, de modo que $c$ es un morfismo $(A \xrightarrow{f} K) \to (C \xrightarrow{g} K)$ en $\comma{\overline{\mathcal{A}}}{K}$. En consecuencia $f^* = g^* \cdot c$, y por tanto
+\[
+    p = f^* \cdot p' = g^* \cdot c \cdot p' = g^* \cdot c \cdot q' = f^* \cdot q' = q.
+\]
+Así, $m$ es monomorfismo y, por ende, isomorfismo.
+\end{proof}

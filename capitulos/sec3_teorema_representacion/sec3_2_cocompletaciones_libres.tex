@@ -1,0 +1,30 @@
+%%----------------------------------------------------------------------
+%% capitulos/sec3_teorema_representacion/sec3_2_cocompletaciones_libres.tex
+%% Referencia base: [AR94, 1.42--1.45] | Objetivo 2
+%%----------------------------------------------------------------------
+\subsection{Funtores \texorpdfstring{$\lambda$}{lambda}-continuos y cocompletaciones \texorpdfstring{$\lambda$}{lambda}-libres}
+\label{subsec:cocompletaciones_libres}
+
+\begin{definition}[Funtores $\lambda$-continuos y cocompletación $\lambda$-libre {\cite[1.42--1.44]{AR94}}]
+\label{def:cont_cocompletacion}
+Para cada categoría pequeña $\mathcal{A}$ y cada cardinal regular $\lambda$, denotamos por $\Cont{\lambda}{\mathcal{A}}$ a la subcategoría plena de $\Sets^{\mathcal{A}}$ formada por los funtores $F\colon \mathcal{A} \to \Sets$ que preservan todos los límites $\lambda$-pequeños existentes en $\mathcal{A}$.
+
+Un encaje pleno $E\colon \mathcal{A} \to \mathcal{A}^*$ es una \emph{cocompletación $\lambda$-libre} de $\mathcal{A}$ si $\mathcal{A}^*$ es cocompleta, $E$ preserva los colímites $\lambda$-pequeños existentes en $\mathcal{A}$, y todo funtor $F\colon \mathcal{A} \to \mathcal{B}$ hacia una categoría cocompleta $\mathcal{B}$ que preserve colímites $\lambda$-pequeños admite una extensión a un funtor cocontinuo (que preserva colímites pequeños) $F^*\colon \mathcal{A}^* \to \mathcal{B}$, única salvo isomorfismo natural.
+\end{definition}
+
+\begin{proposition}[El encaje de Yoneda como cocompletación $\lambda$-libre {\cite[Proposición~1.45]{AR94}}]
+\label{prop:yoneda_cocompletacion}
+Para toda categoría pequeña $\mathcal{A}$ y todo cardinal regular $\lambda$:
+\begin{compactenumi}
+    \item El encaje de Yoneda $Y\colon \mathcal{A} \to \Sets^{\mathcal{A}^{\op}}$ es una cocompletación libre ($\lambda = \aleph_0$ sin restricción de preservación).
+    \item La restricción $Y\colon \mathcal{A} \to \Cont{\lambda}{\mathcal{A}^{\op}}$ (bien definida pues los hom-funtores preservan límites) es una cocompletación $\lambda$-libre de $\mathcal{A}$.
+\end{compactenumi}
+\end{proposition}
+
+\begin{proof}
+Dado $F\colon \mathcal{A} \to \mathcal{B}$ con $\mathcal{B}$ cocompleta, para cada prehaz $H \in \Sets^{\mathcal{A}^{\op}}$ denotamos por $\mathcal{D}_H$ la categoría de pares $(A,a)$ ($A \in \Ob{\mathcal{A}}, a \in HA$) con morfismos $f\colon (A,a) \to (A',a')$ tales que $(Hf)(a') = a$, y por $D_H\colon \mathcal{D}_H \to \mathcal{A}$ al funtor olvido. Definimos $F^*\colon \Sets^{\mathcal{A}^{\op}} \to \mathcal{B}$ mediante la extensión de Kan izquierda $F^* H = \colim (F \cdot D_H)$.
+
+Un morfismo $F^* H \to B$ equivale a una familia de flechas $d_{A,a}\colon FA \to B$ tales que $d_{A,a} = d_{A',(Hf)(a')} \cdot Ff$ para todo $f\colon A \to A'$, lo cual coincide exactamente con una transformación natural $H \to F_* B$, donde $F_*\colon \mathcal{B} \to \Sets^{\mathcal{A}^{\op}}$ viene dado por $F_* B = \hom(-,B) \cdot F^{\op}$. Luego $F^* \adj F_*$, de modo que $F^*$ es cocontinuo y extiende a $F$ ($F^* Y A \isom FA$). Además, como todo prehaz $H$ es colímite canónico $\colim (Y \cdot D_H)$, cualquier otra extensión cocontinua $F^+$ cumple $F^+ H \isom \colim (F^+ \cdot Y \cdot D_H) \isom \colim (F \cdot D_H) = F^* H$.
+
+Para (ii), resta verificar que $Y\colon \mathcal{A} \to \Cont{\lambda}{\mathcal{A}^{\op}}$ preserva colímites $\lambda$-pequeños y que $F_*(\mathcal{B}) \subseteq \Cont{\lambda}{\mathcal{A}^{\op}}$ cuando $F$ preserva colímites $\lambda$-pequeños. Lo segundo es inmediato porque $F^{\op}\colon \mathcal{A}^{\op} \to \mathcal{B}^{\op}$ preserva límites $\lambda$-pequeños y $\hom(-,B)$ preserva límites. Para lo primero, si $(Dd \xrightarrow{c_d} C)$ es un colímite $\lambda$-pequeño en $\mathcal{A}$ y $f_d\colon \hom(-,Dd) \to H$ es un cocono compatible en $\Cont{\lambda}{\mathcal{A}^{\op}}$, entonces $(HC \xrightarrow{Hc_d} HDd)$ es límite en $\Sets$, y los elementos $x_d = (f_d)_{Dd}(\id_{Dd}) \in HDd$ forman una familia compatible que determina un único $x \in HC$ con $Hc_d(x) = x_d$, es decir, un único $f\colon YC \to H$ con $f_d = f \cdot Yc_d$. Así, $\Cont{\lambda}{\mathcal{A}^{\op}}$ es cocompleta (por el \Cref{thm:caract_lambda_ortogonalidad} y el \Cref{exm:ortogonalidad}(ii)) y $Y$ preserva colímites $\lambda$-pequeños.
+\end{proof}

@@ -1,0 +1,32 @@
+%%----------------------------------------------------------------------
+%% capitulos/sec4_adjuntos_y_aplicacion/sec4_3_ejemplo_grupos_libres.tex
+%% Ejemplo conductor: U: Grp -> Set | Objetivo 3
+%%----------------------------------------------------------------------
+\subsection{Ejemplo ilustrativo: el funtor olvido \texorpdfstring{$U\colon \Grp \to \Sets$}{U: Grp -> Set}}
+\label{subsec:ejemplo_grupos_libres}
+
+Ilustramos el alcance del \Cref{thm:adjunto_lp} mediante la construcción del grupo libre como adjunto izquierdo del funtor olvido $U\colon \Grp \to \Sets$.
+
+\begin{proposition}[Existencia del funtor grupo libre]
+\label{prop:grupo_libre}
+El funtor olvido $U\colon \Grp \to \Sets$ admite un adjunto a izquierda $F\colon \Sets \to \Grp$.
+\end{proposition}
+
+\begin{proof}
+Por el \Cref{exm:ejemplos_lfp}, tanto $\Grp$ como $\Sets$ son categorías localmente finitamente presentables ($\lambda_0 = \aleph_0$). Aplicamos el \Cref{thm:adjunto_lp} con $\lambda = \aleph_0$:
+\begin{compactenumi}
+    \item \emph{Preservación de límites:} Los productos y los igualadores de homomorfismos en $\Grp$ se construyen dotando al producto cartesiano y al igualador conjuntista de la estructura de grupo componente a componente (respectivamente, subgrupo); por ello $U$ crea —y en particular preserva— todos los límites pequeños.
+    \item \emph{Preservación de colímites dirigidos:} Sea $D\colon (I,\le) \to \Grp$ un diagrama dirigido de grupos con $G_i = D(i)$. Sobre la unión disjunta cociente $G = \colim_{i \in I} U(G_i)$ en $\Sets$, definimos la multiplicación de dos clases $[x]_i, [y]_j \in G$ escogiendo una cota superior $k \ge i, j$ en $I$ y poniendo $[x]_i \cdot [y]_j = [D(i \to k)(x) \cdot_{G_k} D(j \to k)(y)]_k$. Al ser las operaciones de grupo finitarias (producto binario, inverso unario y neutro nulitario) y al ser $I$ dirigido, la operación está bien definida, satisface los axiomas de grupo y convierte a $G$ con las inclusiones canónicas en el colímite de $D$ en $\Grp$. Por tanto, $U$ preserva colímites dirigidos.
+\end{compactenumi}
+Por el \Cref{thm:adjunto_lp}, $U$ es adjunto a derecha; su adjunto izquierdo $F\colon \Sets \to \Grp$ asigna a cada conjunto $X$ el grupo libre sobre $X$.
+\end{proof}
+
+\begin{remark}[Por qué falla el Teorema Especial de Freyd en $\Grp$]
+\label{rem:grp_sin_cogenerador}
+El Teorema Especial de Freyd (\Cref{thm:freyd_especial}) \emph{no} puede aplicarse a $U\colon \Grp \to \Sets$ porque $\Grp$ carece de cogenerador: para todo grupo $C$, existe un grupo simple $S$ de cardinalidad estrictamente mayor que $\card C$ (por ejemplo, un grupo alternante $A_\kappa$ para un cardinal infinito $\kappa > \card C$); todo homomorfismo $S \to C$ debe ser trivial por simplicidad de $S$, luego ningún grupo $C$ separa las flechas distintas $\id_S$ y el endomorfismo trivial de $S$. Asimismo, mientras el Teorema General de Freyd exigiría acotar explícitamente la cardinalidad de los subgrupos generados por la imagen de un conjunto $X$ para formar un conjunto solución, el \Cref{thm:adjunto_lp} sustituye dicho argumento por la preservación inmediata de colímites dirigidos.
+\end{remark}
+
+\begin{remark}[Sobre las fronteras de la teoría: espacios de Hilbert {\cite[1.64--1.65]{AR94}}]
+\label{rem:fronteras_hil}
+No toda categoría relevante en análisis o topología es localmente presentable. Por ejemplo, aunque la categoría $\Ban$ de espacios de Banach con contracciones lineales es localmente $\omega_1$-presentable (\cite[Ejemplo~1.48]{AR94}), la categoría $\Hil$ de espacios de Hilbert con contracciones lineales es autodual ($\Hil \equivcat \Hil^{\op}$ vía el adjunto de operadores) sin ser equivalente a un poset; por el Teorema de Autodualidad (\cite[Teorema~1.64]{AR94}), $\Hil$ no es localmente presentable, lo que motiva el paso posterior hacia las \emph{categorías accesibles} \cite[Capítulo~2]{AR94}.
+\end{remark}

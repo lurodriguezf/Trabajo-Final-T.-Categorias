@@ -1,6 +1,6 @@
 %%----------------------------------------------------------------------
 %% config/preamble.tex
-%% Plantilla base para monografía en matemáticas puras en español
+%% Plantilla compacta para monografía en matemáticas puras en español
 %%----------------------------------------------------------------------
 
 % --- Modo bibliográfico (comentar para usar BibTeX en lugar de BibLaTeX) ---
@@ -21,19 +21,18 @@
 \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
 \addto\captionsspanish{%
    \renewcommand{\contentsname}{Tabla de contenidos}%
-   \renewcommand{\chaptername}{Capítulo}%
-   \renewcommand{\appendixname}{Apéndice}%
-   \renewcommand{\bibname}{Bibliografía}%
+   \renewcommand{\refname}{Bibliografía}%
 }
 
 \usepackage[autostyle=true,spanish=spanish]{csquotes}
 
 % --- Diseño de página, encabezados y títulos ---
-\usepackage[letterpaper,top=2.8cm,bottom=2.8cm,left=3.0cm,right=2.5cm]{geometry}
+\usepackage[letterpaper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm]{geometry}
 \usepackage{setspace}
-\setstretch{1.15}
+\setstretch{1.07}
 
 \usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\nouppercase{\leftmark}}
@@ -46,15 +45,14 @@
 }
 
 \usepackage{titlesec}
-\titleformat{\chapter}[display]
-  {\normalfont\huge\bfseries}
-  {\chaptername\ \thechapter}{14pt}{\Huge}
 \titleformat{\section}
   {\normalfont\Large\bfseries}
-  {\thesection.}{0.6em}{}
+  {\thesection.}{0.55em}{}
 \titleformat{\subsection}
   {\normalfont\large\bfseries}
-  {\thesubsection.}{0.6em}{}
+  {\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus 0.5ex minus 0.2ex}{0.9ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus 0.4ex minus 0.2ex}{0.6ex plus 0.1ex}
 
 % --- Paquetes matemáticos fundamentales ---
 \usepackage{amsmath,amssymb,amsfonts}
@@ -78,9 +76,9 @@
 \usepackage[table]{xcolor}
 \usepackage[inline]{enumitem}
 
-% --- Notas editoriales para trabajo colaborativo ---
-\setlength{\marginparwidth}{2.2cm}
-\usepackage[colorinlistoftodos,spanish]{todonotes}
+% --- Notas editoriales (quitar 'disable' durante revisión colaborativa) ---
+\setlength{\marginparwidth}{2.0cm}
+\usepackage[disable,colorinlistoftodos,spanish]{todonotes}
 
 % --- Hipervínculos y referencias cruzadas ---
 \usepackage{hyperref}
@@ -105,7 +103,6 @@
 \numberwithin{equation}{section}
 
 % --- Entornos de teoremas en español (con aliascnt para cleveref) ---
-% Helper para compartir contador con theorem manteniendo nombres distintos en cleveref
 \newcommand{\newaliasedtheorem}[3]{%
    \newaliascnt{#1}{theorem}%
    \newtheorem{#1}[#1]{#2}%
@@ -127,10 +124,8 @@
 \newaliasedtheorem{fact}{Hecho}{hecho}
 \newaliasedtheorem{observation}{Observación}{observación}
 \newaliasedtheorem{question}{Pregunta}{pregunta}
-\newaliasedtheorem{openproblem}{Problema abierto}{problema abierto}
 \newaliasedtheorem{assumption}{Supuesto}{supuesto}
 
-% Ajuste plurales irregulares en español para cleveref
 \Crefname{proposition}{Proposición}{Proposiciones}
 \crefname{proposition}{proposición}{proposiciones}
 \Crefname{claim}{Afirmación}{Afirmaciones}
@@ -150,7 +145,6 @@
 \newaliasedtheorem{example}{Ejemplo}{ejemplo}
 \newaliasedtheorem{counterexample}{Contraejemplo}{contraejemplo}
 \newaliasedtheorem{exercise}{Ejercicio}{ejercicio}
-\newaliasedtheorem{problem}{Problema}{problema}
 
 \theoremstyle{remark}
 \newaliasedtheorem{remark}{Observación}{observación}
@@ -158,9 +152,8 @@
 \crefname{remark}{observación}{observaciones}
 
 \newtheorem*{remark*}{Observación}
-\newtheorem*{remarks*}{Observaciones}
 
-% Alias de entornos en español (para escribir indistintamente en español o inglés)
+% Alias en español
 \newenvironment{teorema}{\begin{theorem}}{\end{theorem}}
 \newenvironment{proposicion}{\begin{proposition}}{\end{proposition}}
 \newenvironment{lema}{\begin{lemma}}{\end{lemma}}
@@ -171,14 +164,12 @@
 \newenvironment{contraejemplo}{\begin{counterexample}}{\end{counterexample}}
 \newenvironment{observacion}{\begin{remark}}{\end{remark}}
 \newenvironment{ejercicio}{\begin{exercise}}{\end{exercise}}
-\newenvironment{afirmacion}{\begin{claim}}{\end{claim}}
 \newenvironment{demostracion}{\begin{proof}}{\end{proof}}
 
-% Personalización de demostraciones
 \renewcommand{\proofname}{Demostración}
 \renewcommand{\qedsymbol}{\rule{1.8mm}{1.8mm}}
 
-% --- Listas compactas (compatibles con el Proyecto) ---
+% --- Listas compactas ---
 \newlist{compactenumA}{enumerate}{5}
 \setlist[compactenumA]{topsep=2pt,itemsep=1pt,partopsep=1pt,parsep=1pt,label=(\Alph*)}
 

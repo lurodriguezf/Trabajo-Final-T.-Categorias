@@ -1,0 +1,54 @@
+%%----------------------------------------------------------------------
+%% capitulos/sec2_localmente_presentables/sec2_1_presentabilidad_dirigidos.tex
+%% Referencia base: [AR94, 1.1--1.5, 1.13--1.16] | Objetivo 1
+%%----------------------------------------------------------------------
+\subsection{Objetos \texorpdfstring{$\lambda$}{lambda}-presentables y colímites dirigidos y filtrados}
+\label{subsec:presentabilidad_dirigidos}
+
+La noción de objeto finitamente presentable generaliza el concepto de elemento compacto en un retículo algebraico: un elemento $a$ de un poset $(K,\le)$ es compacto si $a \le \bigvee D$ para un subconjunto dirigido $D \subseteq K$ implica $a \le d$ para algún $d \in D$. Al trasladar esta idea a una categoría general $\mathcal{K}$, las uniones dirigidas se sustituyen por colímites $\lambda$-dirigidos.
+
+\begin{definition}[Colímites $\lambda$-dirigidos y objetos $\lambda$-presentables {\cite[1.1, 1.13, 1.15]{AR94}}]
+\label{def:lambda_presentable}
+Sea $\lambda$ un cardinal regular.
+\begin{compactenumi}
+    \item Un poset $(I,\le)$ es \emph{$\lambda$-dirigido} si todo subconjunto de cardinalidad menor que $\lambda$ posee cota superior en $I$. Un \emph{diagrama $\lambda$-dirigido} es un funtor $D\colon (I,\le) \to \mathcal{K}$ con dominio un poset $\lambda$-dirigido, y su colímite se llama \emph{colímite $\lambda$-dirigido}. Para $\lambda = \aleph_0$ se dice simplemente \emph{dirigido}.
+    \item Un objeto $K \in \Ob{\mathcal{K}}$ es \emph{$\lambda$-presentable} si $\hom(K,-)\colon \mathcal{K} \to \Sets$ preserva colímites $\lambda$-dirigidos. Para $\lambda = \aleph_0$ se dice \emph{finitamente presentable}. Un objeto es \emph{presentable} si es $\lambda$-presentable para algún $\lambda$.
+    \item Un diagrama $D\colon \mathcal{D} \to \mathcal{K}$ es \emph{$\lambda$-pequeño} si $\card \Mor{\mathcal{D}} < \lambda$ (y \emph{finito} si $\lambda = \aleph_0$).
+\end{compactenumi}
+\end{definition}
+
+Explícitamente, $K$ es $\lambda$-presentable si y solo si para todo colímite $\lambda$-dirigido $(D_i \xrightarrow{c_i} C)_{i \in I}$ y todo morfismo $f\colon K \to C$, existe $i \in I$ tal que: (1) $f = c_i \cdot g$ para algún $g\colon K \to D_i$, y (2) la factorización es esencialmente única: si $c_i \cdot g = c_i \cdot g'$, existe $j \ge i$ con $D(i \to j) \cdot g = D(i \to j) \cdot g'$. Esto se sigue directamente de la descripción explícita de los colímites dirigidos en $\Sets$ (\cite[Ejercicio~1.a]{AR94}): dos elementos $y, y' \in D_i$ tienen la misma imagen en $\colim D$ si y solo si $D(i \to j)(y) = D(i \to j)(y')$ para algún $j \ge i$.
+
+\begin{example}[Objetos presentables en $\Sets$ y $\Grp$ {\cite[1.2, 1.14]{AR94}}]
+\label{exm:sets_grp_presentables}
+\leavevmode
+\begin{compactenumi}
+    \item En $\Sets$, un conjunto $K$ es $\lambda$-presentable si y solo si $\card K < \lambda$ (en particular, finitamente presentable si y solo si es finito). En efecto, todo conjunto $K$ es colímite $\lambda$-dirigido de sus subconjuntos de cardinalidad menor que $\lambda$; si $K$ es $\lambda$-presentable, $\id_K$ se factoriza por la inclusión de uno de ellos, luego $\card K < \lambda$. Recíprocamente, si $\card K < \lambda$ y $f\colon K \to C = \colim_{i \in I} D_i$ en $\Sets$, cada $f(x)$ ($x \in K$) proviene de algún $D_{i_x}$; por $\lambda$-dirección existe una cota superior $i \in I$ de $\{i_x \mid x \in K\}$, lo que factoriza $f$ por $c_i$, y una segunda cota superior garantiza la unicidad esencial.
+    \item En $\Grp$, un grupo $A$ es finitamente presentable si y solo si admite una presentación por finitos generadores y finitas relaciones en el sentido algebraico usual (por ejemplo, $(\Z,+)$ es finitamente presentable, mientras que $(\R,+)$ no lo es).
+\end{compactenumi}
+\end{example}
+
+\begin{proposition}[Clausura bajo colímites $\lambda$-pequeños {\cite[1.3, 1.16]{AR94}}]
+\label{prop:colim_lambda_peq}
+Todo colímite de un diagrama $\lambda$-pequeño de objetos $\lambda$-presentables es $\lambda$-presentable.
+\end{proposition}
+
+\begin{proof}
+Sea $D\colon \mathcal{D} \to \mathcal{K}$ un diagrama $\lambda$-pequeño con colímite $(Dd \xrightarrow{k_d} K)_{d \in \Ob{\mathcal{D}}}$ y cada $Dd$ $\lambda$-presentable. Dado un diagrama $\lambda$-dirigido $D^*\colon (I,\le) \to \mathcal{K}$ con colímite $(D^*_i \xrightarrow{c_i} C)_{i \in I}$ y un morfismo $f\colon K \to C$, cada $f \cdot k_d$ se factoriza por $c_{i(d)}$ para algún $i(d) \in I$. Como $\card \Ob{\mathcal{D}} < \lambda$ e $I$ es $\lambda$-dirigido, existe una cota superior $i_0 \in I$ de todos los $i(d)$, obteniendo $g_d\colon Dd \to D^*_{i_0}$ con $f \cdot k_d = c_{i_0} \cdot g_d$. Para cada morfismo $\delta\colon d \to d'$ en $\mathcal{D}$, tenemos $c_{i_0} \cdot g_d = f \cdot k_{d'} \cdot D\delta = c_{i_0} \cdot g_{d'} \cdot D\delta$, luego por $\lambda$-presentabilidad de $Dd$ existe $j(\delta) \ge i_0$ tal que $D^*(i_0 \to j(\delta)) \cdot g_d = D^*(i_0 \to j(\delta)) \cdot g_{d'} \cdot D\delta$. Como $\card \Mor{\mathcal{D}} < \lambda$, existe una cota superior $i_1 \in I$ de todos los $j(\delta)$. Así, $(D^*(i_0 \to i_1) \cdot g_d)_{d \in \Ob{\mathcal{D}}}$ es un cocono compatible sobre $D$ e induce $g\colon K \to D^*_{i_1}$ que verifica $c_{i_1} \cdot g \cdot k_d = f \cdot k_d$ para todo $d$, de donde $f = c_{i_1} \cdot g$. La unicidad esencial se obtiene de forma análoga comparando las restricciones a cada $Dd$ y tomando una cota superior sobre $d \in \Ob{\mathcal{D}}$.
+\end{proof}
+
+En el estudio de los diagramas canónicos aparecen de forma natural diagramas cuya forma no es un poset dirigido, sino una categoría \emph{$\lambda$-filtrada}.
+
+\begin{definition}[Categoría $\lambda$-filtrada {\cite[1.4, 1.21]{AR94}}]
+\label{def:lambda_filtrada}
+Una categoría $\mathcal{D}$ se llama \emph{$\lambda$-filtrada} si toda subcategoría de $\mathcal{D}$ con menos de $\lambda$ morfismos posee un cocono compatible en $\mathcal{D}$: es no vacía, toda familia de menos de $\lambda$ objetos tiene un cocono en $\mathcal{D}$, y toda familia de menos de $\lambda$ morfismos paralelos $g_i\colon D_1 \to D_2$ admite $f\colon D_2 \to D$ tal que $f \cdot g_i$ es independiente de $i$.
+\end{definition}
+
+\begin{theorem}[Reducción de colímites filtrados a dirigidos {\cite[1.5, 1.21]{AR94}}]
+\label{thm:filtrado_a_dirigido}
+Para toda categoría pequeña $\lambda$-filtrada $\mathcal{D}$ existen un poset $\lambda$-dirigido pequeño $\mathcal{D}_0$ y un funtor cofinal $H\colon \mathcal{D}_0 \to \mathcal{D}$. En particular, una categoría posee colímites $\lambda$-filtrados si y solo si posee colímites $\lambda$-dirigidos, y los funtores preservan unos si y solo si preservan los otros.
+\end{theorem}
+
+\begin{proof}[Demostración (caso $\lambda = \aleph_0$, {\cite[Teorema~1.5]{AR94}})]
+Supongamos primero que toda subcategoría finita de $\mathcal{D}$ puede extenderse a una subcategoría finita con objeto terminal único. Entonces el conjunto $I$ de todas las subcategorías finitas de $\mathcal{D}$ con objeto terminal único, ordenado por inclusión, es dirigido (dadas $\mathcal{A}_1, \mathcal{A}_2 \in I$, extendemos $\mathcal{A}_1 \cup \mathcal{A}_2$). El funtor $H\colon (I,\subseteq) \to \mathcal{D}$ que asigna a cada $\mathcal{A}$ su objeto terminal $H(\mathcal{A})$ y a $\mathcal{A} \subseteq \mathcal{A}'$ el único morfismo $H(\mathcal{A}) \to H(\mathcal{A}')$ en $\mathcal{A}'$ es cofinal: todo $d$ admite $\id_d\colon d \to H(\{d\})$, y dadas $f_k\colon d \to H(\mathcal{A}_k)$ ($k=1,2$), basta elegir $\mathcal{A} \in I$ que contenga a $\mathcal{A}_1 \cup \mathcal{A}_2 \cup \{f_1, f_2\}$. Para una categoría filtrada arbitraria $\mathcal{D}$, la categoría $\mathcal{D} \times \omega$ satisface la propiedad anterior: si $\mathcal{A} \subseteq \mathcal{D} \times \omega$ tiene un cocono compatible de codominio $(A,n)$, basta añadir $(A,n+1)$, su identidad y todas las composiciones con $(A,n) \to (A,n+1)$. Como la proyección $\mathcal{D} \times \omega \to \mathcal{D}$ es cofinal y la composición de funtores cofinales es cofinal, se obtiene el resultado. (El caso general para $\lambda$ regular es enteramente análogo reemplazando ``finita'' por ``de tamaño menor que $\lambda$'' y $\omega$ por $\lambda$).
+\end{proof}

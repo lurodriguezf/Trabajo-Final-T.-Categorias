@@ -1,0 +1,48 @@
+%%----------------------------------------------------------------------
+%% capitulos/sec1_preliminares_freyd.tex
+%% Referencia base: [AR94, Preliminares 0.1--0.4, 0.6--0.9, 0.11]
+%%----------------------------------------------------------------------
+\section{Preliminares categóricos y los teoremas de Freyd}
+\label{sec:preliminares}
+
+Fijamos las convenciones de \cite[Capítulo~0]{AR94}. Distinguimos entre \emph{conjuntos} y \emph{clases} (asumiendo el axioma de elección para clases). Toda categoría $\mathcal{K}$ se supone localmente pequeña: $\hom_{\mathcal{K}}(A,B)$ es un conjunto para cada $A, B \in \Ob{\mathcal{K}}$. Una clase de objetos es \emph{esencialmente pequeña} si posee un conjunto de representantes módulo isomorfismo. La composición se escribe de derecha a izquierda ($g \cdot f$). Un cardinal infinito $\lambda$ es \emph{regular} si no puede escribirse como $\lambda = \sum_{i < \alpha} \lambda_i$ con $\alpha < \lambda$ y $\lambda_i < \lambda$ (por ejemplo, $\omega = \aleph_0$, $\omega_1 = \aleph_1$ y todo cardinal sucesor $\aleph_{i+1}$).
+
+\begin{definition}[Categorías coma y diagrama canónico {\cite[0.3--0.4]{AR94}}]
+\label{def:coma_canonico}
+Para un objeto $K$ de $\mathcal{K}$, la \emph{categoría coma} $\comma{K}{\mathcal{K}}$ tiene por objetos las flechas $a\colon K \to A$ y por morfismos $(K \xrightarrow{a} A) \to (K \xrightarrow{b} B)$ las flechas $f\colon A \to B$ con $b = f \cdot a$. Dualmente se define $\comma{\mathcal{K}}{K}$. Si $\mathcal{A} \subseteq \mathcal{K}$ es una subcategoría plena y pequeña, el \emph{diagrama canónico} de $K$ respecto a $\mathcal{A}$ es el funtor olvido $D\colon \comma{\mathcal{A}}{K} \to \mathcal{K}$; decimos que $K$ es \emph{colímite canónico} de objetos de $\mathcal{A}$ si $K$ con las flechas $D(A \xrightarrow{a} K) \xrightarrow{a} K$ es colímite de $D$.
+\end{definition}
+
+\begin{definition}[Morfismos extremales, generadores fuertes y subcategorías reflexivas {\cite[0.5--0.6, 0.8]{AR94}}]
+\label{def:gen_fuerte_reflexiva}
+\leavevmode
+\begin{compactenumi}
+    \item Un epimorfismo $e\colon A \to B$ es \emph{extremal} si todo monomorfismo $m\colon B' \to B$ a través del cual se factoriza $e$ es un isomorfismo (dualmente se define monomorfismo extremal). Un epimorfismo $e\colon A \to B$ es \emph{fuerte} si todo cuadrado conmutativo $m \cdot f = g \cdot e$ con $m$ monomorfismo admite relleno diagonal único $d$ ($f = d \cdot e$, $g = m \cdot d$).
+    \item Un conjunto $\mathcal{G}$ de objetos de $\mathcal{K}$ es un \emph{generador fuerte} si para todo par $f_1 \neq f_2\colon K \to K'$ existen $G \in \mathcal{G}$ y $g\colon G \to K$ con $f_1 \cdot g \neq f_2 \cdot g$, y para todo objeto $K$ y todo subobjeto propio $S \hookrightarrow K$ existe un morfismo $G \to K$ ($G \in \mathcal{G}$) que no se factoriza por $S \hookrightarrow K$. Toda categoría con generador fuerte tiene \emph{buena potencia} (cada objeto posee solo un conjunto de subobjetos).
+    \item Una subcategoría $\mathcal{A} \subseteq \mathcal{K}$ es \emph{reflexiva} si la inclusión $\mathcal{A} \hookrightarrow \mathcal{K}$ es adjunta a derecha; equivalentemente, todo $K \in \Ob{\mathcal{K}}$ admite una \emph{flecha de reflexión} $r_K\colon K \to A$ ($A \in \Ob{\mathcal{A}}$) con propiedad universal respecto a flechas hacia $\mathcal{A}$.
+\end{compactenumi}
+\end{definition}
+
+\begin{lemma}[Lema de Yoneda {\cite[0.9]{AR94}}]
+\label{lem:yoneda}
+Para toda categoría pequeña $\mathcal{K}$, el \emph{encaje de Yoneda} $Y\colon \mathcal{K} \to \Sets^{\mathcal{K}^{\op}}$ dado por $YK = \hom(-,K)$ es un encaje pleno. Más precisamente, para todo funtor $F \in \Sets^{\mathcal{K}^{\op}}$ y toda transformación natural $\tau\colon \hom(-,K) \to F$, existe un único $x \in FK$ tal que $\tau_A(h) = (Fh)(x)$ para todo $h \in \hom(A,K)$.
+\end{lemma}
+
+\begin{definition}[Funtor cofinal {\cite[0.11]{AR94}}]
+\label{def:cofinal}
+Un funtor $H\colon \mathcal{D}_0 \to \mathcal{D}$ es \emph{cofinal} si para todo $d \in \Ob{\mathcal{D}}$: (a) existe $f\colon d \to Hd_0$ para algún $d_0 \in \Ob{\mathcal{D}_0}$; y (b) dados $f\colon d \to Hd_0$ y $f'\colon d \to Hd'_0$, existen $g\colon d_0 \to \overline{d}_0$ y $g'\colon d'_0 \to \overline{d}_0$ en $\mathcal{D}_0$ con $Hg \cdot f = Hg' \cdot f'$. Si $H$ es cofinal y $D\colon \mathcal{D} \to \mathcal{K}$ es un diagrama, existe una biyección entre cocones compatibles de $D$ y de $D \cdot H$; así, $D$ tiene colímite si y solo si $D \cdot H$ lo tiene (y coinciden).
+\end{definition}
+
+\subsection{Teoremas del funtor adjunto de Freyd}
+\label{subsec:freyd}
+
+Un funtor $F\colon \mathcal{K} \to \mathcal{L}$ es \emph{adjunto a derecha} de $G\colon \mathcal{L} \to \mathcal{K}$ ($G \adj F$) si existe un isomorfismo natural $\hom_{\mathcal{K}}(G-, -) \isom \hom_{\mathcal{L}}(-, F-)$. Todo adjunto derecho preserva límites; los teoremas clásicos de Freyd caracterizan el recíproco \cite[0.7]{AR94}.
+
+\begin{theorem}[Teorema General del Funtor Adjunto de Freyd {\cite[0.7]{AR94}}]
+\label{thm:freyd_general}
+Sea $\mathcal{K}$ una categoría completa. Un funtor $F\colon \mathcal{K} \to \mathcal{L}$ es adjunto a derecha si y solo si $F$ preserva límites y satisface la \emph{condición del conjunto solución}: para cada $L \in \Ob{\mathcal{L}}$ existe un conjunto de morfismos $(f_i\colon L \to FK_i)_{i \in I}$ tal que toda flecha $f\colon L \to FK$ se factoriza como $f = Fk \cdot f_i$ para algún $i \in I$ y algún $k\colon K_i \to K$ en $\mathcal{K}$.
+\end{theorem}
+
+\begin{theorem}[Teorema Especial del Funtor Adjunto de Freyd {\cite[0.7]{AR94}}]
+\label{thm:freyd_especial}
+Si $\mathcal{K}$ es completa, tiene buena potencia y posee un cogenerador, entonces $F\colon \mathcal{K} \to \mathcal{L}$ es adjunto a derecha si y solo si $F$ preserva límites.
+\end{theorem}

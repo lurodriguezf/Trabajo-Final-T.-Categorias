@@ -1,0 +1,42 @@
+%%----------------------------------------------------------------------
+%% capitulos/sec3_teorema_representacion/sec3_3_teorema_representacion.tex
+%% Referencia base: [AR94, Teorema 1.46] | Objetivo 2
+%%----------------------------------------------------------------------
+\subsection{El Teorema de Representación}
+\label{subsec:teorema_representacion}
+
+\begin{theorem}[Teorema de Representación {\cite[Teorema~1.46]{AR94}}]
+\label{thm:representacion}
+Sea $\lambda$ un cardinal regular. Para toda categoría $\mathcal{K}$, las siguientes afirmaciones son equivalentes:
+\begin{compactenumi}
+    \item $\mathcal{K}$ es localmente $\lambda$-presentable;
+    \item $\mathcal{K}$ es equivalente a $\Cont{\lambda}{\mathcal{A}}$ para alguna categoría pequeña $\mathcal{A}$;
+    \item $\mathcal{K}$ es equivalente a una clase de $\lambda$-ortogonalidad en $\Sets^{\mathcal{A}}$ para alguna categoría pequeña $\mathcal{A}$;
+    \item $\mathcal{K}$ es equivalente a una subcategoría plena y reflexiva de $\Sets^{\mathcal{A}}$ cerrada bajo colímites $\lambda$-dirigidos para alguna categoría pequeña $\mathcal{A}$;
+    \item $\mathcal{K}$ es una cocompletación $\lambda$-libre de alguna categoría pequeña $\mathcal{A}$.
+\end{compactenumi}
+Más aún, en (ii)--(iv) puede tomarse $\mathcal{A} = (\Pres{\lambda}{\mathcal{K}})^{\op}$, y en (v) puede tomarse $\mathcal{A} = \Pres{\lambda}{\mathcal{K}}$.
+\end{theorem}
+
+\begin{proof}
+\textbf{(i) $\Rightarrow$ (ii):} Sea $\mathcal{K}$ localmente $\lambda$-presentable y sea $\mathcal{A}_0 = \Pres{\lambda}{\mathcal{K}}$. Por las Proposiciones~\ref{prop:canonico_lambda_filtrado} y \ref{prop:funtor_canonico}, el funtor canónico $E\colon \mathcal{K} \to \Sets^{\mathcal{A}_0^{\op}}$ es pleno, fiel y preserva colímites $\lambda$-dirigidos. Sea $\mathcal{K}'$ la subcategoría plena de $\Sets^{\mathcal{A}_0^{\op}}$ formada por los funtores naturalmente isomorfos a algún $EK$ ($K \in \Ob{\mathcal{K}}$); entonces $\mathcal{K} \equivcat \mathcal{K}'$. Probaremos que $\mathcal{K}' = \Cont{\lambda}{\mathcal{A}_0^{\op}}$.
+
+Todo funtor $EK = \hom(-,K)|_{\mathcal{A}_0^{\op}}$ preserva límites $\lambda$-pequeños en $\mathcal{A}_0^{\op}$ porque $\mathcal{A}_0$ es cerrada bajo colímites $\lambda$-pequeños en $\mathcal{K}$ (\Cref{prop:colim_lambda_peq}), por lo cual $\mathcal{A}_0^{\op}$ es cerrada bajo límites $\lambda$-pequeños en $\mathcal{K}^{\op}$, y $\hom(-,K)$ preserva límites en $\mathcal{K}^{\op}$. Así, $\mathcal{K}' \subseteq \Cont{\lambda}{\mathcal{A}_0^{\op}}$.
+
+Recíprocamente, sea $H \in \Cont{\lambda}{\mathcal{A}_0^{\op}}$. El encaje de Yoneda cumple $Y(\mathcal{A}_0) \subseteq \mathcal{K}'$ (pues $YA = E A$), y todo prehaz $H$ es colímite canónico del diagrama $Y \cdot D_H\colon \comma{Y(\mathcal{A}_0)}{H} \to \Sets^{\mathcal{A}_0^{\op}}$. Basta comprobar que este diagrama canónico es $\lambda$-filtrado: como $E$ preserva colímites $\lambda$-dirigidos (luego $\lambda$-filtrados por el \Cref{thm:filtrado_a_dirigido}), $\mathcal{K}'$ es cerrada bajo colímites $\lambda$-filtrados en $\Sets^{\mathcal{A}_0^{\op}}$, y por tanto $H \in \mathcal{K}'$. Por el Lema de Yoneda, toda subcategoría con menos de $\lambda$ morfismos de $\comma{Y(\mathcal{A}_0)}{H}$ corresponde a un diagrama $\lambda$-pequeño $D\colon \mathcal{D} \to \mathcal{A}_0$ junto con flechas $Y(Dd) \to H$, es decir, elementos $x_d \in HDd$. Si $(Dd \xrightarrow{c_d} C)$ es colímite de $D$ en $\mathcal{A}_0$, como $H$ preserva límites $\lambda$-pequeños en $\mathcal{A}_0^{\op}$, $(HC \xrightarrow{Hc_d} HDd)$ es límite en $\Sets$, produciendo un único $x \in HC$ con $Hc_d(x) = x_d$, que define un cocono compatible hacia $YC \to H$. Luego $\comma{Y(\mathcal{A}_0)}{H}$ es $\lambda$-filtrado y $H \in \mathcal{K}'$.
+
+\textbf{(ii) $\Rightarrow$ (iii):} Si $\mathcal{K} \equivcat \Cont{\lambda}{\mathcal{A}}$, por el \Cref{exm:ortogonalidad}(ii) tenemos $\Cont{\lambda}{\mathcal{A}} = \orth{\mathcal{M}}$ en $\Sets^{\mathcal{A}}$, donde $\mathcal{M}$ consta de los morfismos canónicos
+\[
+    m_D\colon \colim_{d \in \mathcal{D}} \hom(Dd,-) \longrightarrow \hom(\catlim_{d \in \mathcal{D}} Dd, -)
+\]
+para diagramas $\lambda$-pequeños $D\colon \mathcal{D} \to \mathcal{A}$ que admiten límite en $\mathcal{A}$. Por el Lema de Yoneda, el codominio $\hom(\catlim Dd,-)$ es finitamente presentable (luego $\lambda$-presentable) en $\Sets^{\mathcal{A}}$, y por la \Cref{prop:colim_lambda_peq} el dominio $\colim_d \hom(Dd,-)$ es $\lambda$-presentable en $\Sets^{\mathcal{A}}$. Luego $\Cont{\lambda}{\mathcal{A}}$ es una clase de $\lambda$-ortogonalidad en $\Sets^{\mathcal{A}}$.
+
+\textbf{(iii) $\Rightarrow$ (iv) $\Rightarrow$ (i):} Dado que $\Sets^{\mathcal{A}}$ es localmente finitamente presentable (\Cref{exm:ejemplos_lfp}), también es localmente $\lambda$-presentable para todo $\lambda$ regular. Aplicando el \Cref{thm:caract_lambda_ortogonalidad} se obtienen inmediatamente ambas implicaciones.
+
+\textbf{(ii) $\Leftrightarrow$ (v):} Si $\mathcal{K} \equivcat \Cont{\lambda}{\mathcal{A}}$, tomando $\mathcal{B} = \mathcal{A}^{\op}$ la \Cref{prop:yoneda_cocompletacion}(ii) muestra que $\mathcal{K}$ es una cocompletación $\lambda$-libre de $\mathcal{B}$. Recíprocamente, si $\mathcal{K}$ es una cocompletación $\lambda$-libre de $\mathcal{B}$, la propiedad universal (\Cref{def:cont_cocompletacion}) determina una equivalencia de categorías $\mathcal{K} \equivcat \Cont{\lambda}{\mathcal{B}^{\op}}$ única salvo equivalencia natural.
+\end{proof}
+
+\begin{remark}[Dualidad de Gabriel--Ulmer y esbozos de límites {\cite[1.46, 1.49--1.52]{AR94}}]
+\label{rem:dualidad_esbozos}
+El \Cref{thm:representacion} induce una dualidad entre la categoría $\clcat{\lambda}$ de categorías pequeñas con límites $\lambda$-pequeños (y funtores que los preservan) y la cuasicategoría $\lpcat{\lambda}$ de categorías localmente $\lambda$-presentables (y funtores que preservan límites y colímites $\lambda$-dirigidos). Asimismo, al reemplazar la preservación de todos los límites $\lambda$-pequeños de $\mathcal{A}$ por la preservación de una familia especificada de conos $\mathbf{L}$ (un \emph{esbozo de límites}), las categorías localmente presentables quedan caracterizadas exactamente como las categorías de modelos de esbozos de límites.
+\end{remark}

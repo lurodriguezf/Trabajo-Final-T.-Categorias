@@ -121,6 +121,7 @@
    }%
 
    \DeclareFieldFormat*{title}{\usebibmacro{string+doi}{\mkbibemph{#1}}}
+   \DeclareFieldFormat{postnote}{\mknormrange{#1}}
    \renewcommand*{\multicitedelim}{\addcomma\space}
 
    \DeclareFieldFormat[inproceedings]{title}{\usebibmacro{string+doi}{{#1}}}

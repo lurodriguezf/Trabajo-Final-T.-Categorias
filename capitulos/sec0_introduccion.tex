@@ -1,0 +1,21 @@
+%%----------------------------------------------------------------------
+%% capitulos/sec0_introduccion.tex
+%% Introducción compacta: motivación, contexto breve y objetivos
+%%----------------------------------------------------------------------
+\section*{Introducción}
+\addcontentsline{toc}{section}{Introducción}
+\markboth{Introducción}{Introducción}
+
+Uno de los problemas centrales de la teoría de categorías consiste en determinar bajo qué condiciones un funtor admite un adjunto. Su relevancia radica en que múltiples construcciones fundamentales de la matemática —como los grupos libres, las completaciones o los espacios cociente— surgen como adjuntos izquierdos de funtores olvido. Los teoremas de funtor adjunto permiten garantizar la existencia de tales construcciones de manera abstracta, sin exhibirlas explícitamente.
+
+El Teorema General del Funtor Adjunto de Freyd establece que un funtor $F\colon \mathcal{K} \to \mathcal{L}$ con dominio completo es adjunto a derecha si y solo si preserva límites y satisface la \emph{condición del conjunto solución} \cite{Fre64,Mac98}. Mientras la preservación de límites suele comprobarse con facilidad, la condición del conjunto solución es de naturaleza conjuntista y exige argumentos de cardinalidad \emph{ad hoc} en cada aplicación. Por su parte, el Teorema Especial de Freyd suprime esa condición, pero impone que $\mathcal{K}$ tenga buena potencia y un cogenerador, hipótesis que fallan en categorías tan naturales como $\Grp$.
+
+En este contexto, las \emph{categorías localmente presentables} —introducidas por P.~Gabriel y F.~Ulmer \cite{GU71} a partir de ideas de Grothendieck--Verdier \cite{SGA4} y Lawvere \cite{Law63}, y sistematizadas por J.~Adámek y J.~Rosický en \cite{AR94}— proporcionan un marco estructural en el cual todo objeto se reconstruye como colímite $\lambda$-dirigido de objetos ``pequeños'' ($\lambda$-presentables). Esta estructura interna absorbe el control de cardinalidad requerido por el conjunto solución y conduce al \cite[Teorema~1.66]{AR94}: \emph{un funtor entre categorías localmente presentables es adjunto a derecha si y solo si preserva límites y colímites $\lambda$-dirigidos para algún cardinal regular $\lambda$}.
+
+\subsection*{Objetivos}
+A partir del Capítulo~1 de \cite{AR94}, esta monografía persigue como \textbf{objetivo general} estudiar los fundamentos de las categorías localmente presentables para comprender su Teorema de Representación y su Teorema del Funtor Adjunto, comparando este último con las formulaciones de Freyd y aplicándolo a un ejemplo concreto. De manera específica, nos proponemos:
+\begin{compactenumi}
+    \item[\textbf{1.}] Estudiar los objetos finitamente y $\lambda$-presentables, los colímites dirigidos y filtrados, y las subcategorías densas para caracterizar las categorías localmente presentables (Sección~\ref{sec:localmente_presentables}).
+    \item[\textbf{2.}] Demostrar el Teorema de Representación mediante clases de $\lambda$-ortogonalidad, reflexión ortogonal y cocompletaciones $\lambda$-libres (Sección~\ref{sec:representacion}).
+    \item[\textbf{3.}] Demostrar el Teorema~1.66 de Adámek y Rosický, contrastar sus hipótesis con los teoremas de Freyd e ilustrarlo en el funtor olvido $U\colon \Grp \to \Sets$ (Sección~\ref{sec:adjuntos_y_aplicacion}).
+\end{compactenumi}

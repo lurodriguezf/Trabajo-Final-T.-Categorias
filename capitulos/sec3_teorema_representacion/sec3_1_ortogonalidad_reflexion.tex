@@ -1,0 +1,60 @@
+%%----------------------------------------------------------------------
+%% capitulos/sec3_teorema_representacion/sec3_1_ortogonalidad_reflexion.tex
+%% Referencia base: [AR94, 1.32--1.40] | Objetivo 2
+%%----------------------------------------------------------------------
+\subsection{Clases de \texorpdfstring{$\lambda$}{lambda}-ortogonalidad y reflexión ortogonal}
+\label{subsec:ortogonalidad_reflexion}
+
+\begin{definition}[Ortogonalidad y clases de $\lambda$-ortogonalidad {\cite[1.32, 1.35]{AR94}}]
+\label{def:ortogonalidad}
+Un objeto $K$ de $\mathcal{K}$ es \emph{ortogonal} a un morfismo $m\colon A \to A'$ si para todo morfismo $f\colon A \to K$ existe un único $f'\colon A' \to K$ tal que $f' \cdot m = f$. Dada una clase $\mathcal{M}$ de morfismos en $\mathcal{K}$, denotamos por $\orth{\mathcal{M}}$ a la subcategoría plena de objetos ortogonales a todo $m \in \mathcal{M}$. Si $\mathcal{M}$ es un conjunto cuyos dominios y codominios son todos objetos $\lambda$-presentables, $\orth{\mathcal{M}}$ se denomina \emph{clase de $\lambda$-ortogonalidad}.
+\end{definition}
+
+\begin{example}[{\cite[Ejemplos~1.33]{AR94}}]
+\label{exm:ortogonalidad}
+\leavevmode
+\begin{compactenumi}
+    \item En $\Alg[2]$ (álgebras con una operación binaria), sea $A = F\{x,y,z\}$ el álgebra de términos y $A' = F\{x,y,z\}/{\sim}$ el cociente por la menor congruencia con $(xy)z \sim x(yz)$. Un álgebra es ortogonal al cociente $m\colon A \to A'$ si y solo si es asociativa; así, $\{m\}^{\perp}$ es la categoría de semigrupos.
+    \item Dada una familia de límites $\lim D_i$ ($i \in I$) en una categoría pequeña $\mathcal{A}$, los funtores $F\colon \mathcal{A} \to \Sets$ que preservan esos límites forman la clase de ortogonalidad $\orth{\mathcal{M}}$ en $\Sets^{\mathcal{A}}$ respecto a los morfismos canónicos $m_i\colon \colim_d \hom(D_i d, -) \to \hom(\lim_d D_i d, -)$ inducidos por las proyecciones $\lim_d D_i d \to D_i d$. En efecto, por el Lema de Yoneda, la ortogonalidad de $F$ respecto a $m_i$ equivale a que el morfismo natural $F(\lim_d D_i d) \to \lim_d F(D_i d)$ sea biyectivo.
+\end{compactenumi}
+\end{example}
+
+\begin{proposition}[Clausura de las clases de $\lambda$-ortogonalidad {\cite[1.34--1.35]{AR94}}]
+\label{prop:clausura_ortogonal}
+Toda clase de ortogonalidad $\orth{\mathcal{M}}$ es cerrada bajo límites en $\mathcal{K}$. Además, toda clase de $\lambda$-ortogonalidad $\orth{\mathcal{M}}$ es cerrada bajo colímites $\lambda$-dirigidos.
+\end{proposition}
+
+\begin{proof}
+Para límites, si $(L \xrightarrow{\pi_d} Dd)$ es límite en $\mathcal{K}$ con $Dd \in \orth{\mathcal{M}}$ y $f\colon A \to L$, $m\colon A \to A'$ en $\mathcal{M}$, las únicas flechas $f_d\colon A' \to Dd$ con $f_d \cdot m = \pi_d \cdot f$ forman por unicidad un cono compatible e inducen una única $f'\colon A' \to L$ con $f' \cdot m = f$. Para colímites $\lambda$-dirigidos, sea $(K_t \xrightarrow{k_t} K)_{t \in T}$ colímite en $\mathcal{K}$ con $K_t \in \orth{\mathcal{M}}$ y $m\colon A \to A'$ en $\mathcal{M}$ con $A, A'$ $\lambda$-presentables. Todo $f\colon A \to K$ se factoriza como $f = k_t \cdot f_1$, que induce $f'_1\colon A' \to K_t$ con $f'_1 \cdot m = f_1$, luego $f' = k_t \cdot f'_1$ satisface $f' \cdot m = f$. Si $f''\colon A' \to K$ también cumple $f'' \cdot m = f$, por $\lambda$-presentabilidad de $A'$ ambos se factorizan por algún $K_{t_0}$ ($f' = k_{t_0} \cdot g_1$, $f'' = k_{t_0} \cdot g_2$); como $k_{t_0} \cdot g_1 \cdot m = k_{t_0} \cdot g_2 \cdot m$ y $A$ es $\lambda$-presentable, existe $t \ge t_0$ tal que $k_{t_0,t} \cdot g_1 \cdot m = k_{t_0,t} \cdot g_2 \cdot m$. La ortogonalidad de $K_t$ implica $k_{t_0,t} \cdot g_1 = k_{t_0,t} \cdot g_2$, de donde $f' = f''$.
+\end{proof}
+
+\begin{theorem}[Construcción de la reflexión ortogonal {\cite[1.37--1.38]{AR94}}]
+\label{thm:construccion_reflexion}
+Sea $\mathcal{K}$ cocompleta y $\mathcal{M}$ un conjunto de morfismos de $\mathcal{K}$. Para cada $K \in \Ob{\mathcal{K}}$, definimos por inducción transfinita una cadena $(x_{i,j}\colon X_i \to X_j)_{i \le j}$ con $X_0 = K$, paso límite $X_i = \colim_{j < i} X_j$, y paso aislado $X_{i+1}$ dado por el colímite del diagrama formado por todos los \emph{spans} $X_i \xleftarrow{f} A \xrightarrow{m} A'$ ($m \in \mathcal{M}$) junto con todos los pares paralelos $p, q\colon A' \to X_i$ tales que $p \cdot m = q \cdot m$ (de modo que $x_{i,i+1}\colon X_i \to X_{i+1}$ es universal respecto a completar los \emph{spans} a cuadrados conmutativos $f' \cdot m = x_{i,i+1} \cdot f$ y coigualar los pares $p, q$). Entonces:
+\begin{compactenumi}
+    \item Si $x_{i_0, i_0+1}$ es isomorfismo, $X_{i_0} \in \orth{\mathcal{M}}$ y $x_{0,i_0}\colon K \to X_{i_0}$ es reflexión de $K$ en $\orth{\mathcal{M}}$.
+    \item Si $\orth{\mathcal{M}}$ es una clase de $\lambda$-ortogonalidad, la construcción se detiene en $\lambda$ pasos ($X_\lambda \in \orth{\mathcal{M}}$).
+\end{compactenumi}
+\end{theorem}
+
+\begin{proof}
+(i) Si $x_{i_0,i_0+1}$ es isomorfismo, toda $f\colon A \to X_{i_0}$ cumple $f = (x_{i_0,i_0+1}^{-1} \cdot f') \cdot m$, y si $f = p \cdot m = q \cdot m$, entonces $x_{i_0,i_0+1}$ coiguala $p, q$, luego $p = q$; así $X_{i_0} \in \orth{\mathcal{M}}$. Dado $h\colon K \to L$ con $L \in \orth{\mathcal{M}}$, definimos inductivamente un cocono $h_i\colon X_i \to L$ con $h_0 = h$: en el paso aislado la ortogonalidad de $L$ induce $f^*\colon A' \to L$ para cada \emph{span} y asegura $h_i \cdot p = h_i \cdot q$ cuando $p \cdot m = q \cdot m$, dando un único $h_{i+1}\colon X_{i+1} \to L$ compatible; esto factoriza $h = h_{i_0} \cdot x_{0,i_0}$ de forma única.
+
+(ii) Probemos que $X_\lambda \in \orth{\mathcal{M}}$. Dado $m\colon A \to A'$ en $\mathcal{M}$ y $f\colon A \to X_\lambda$, como $A$ es $\lambda$-presentable y $X_\lambda = \colim_{i < \lambda} X_i$ (con $\lambda$ regular), $f = x_{i,\lambda} \cdot \overline{f}$ para algún $i < \lambda$. Por construcción de $X_{i+1}$, $x_{i,i+1} \cdot \overline{f} = \overline{f}' \cdot m$, luego $f = (x_{i+1,\lambda} \cdot \overline{f}') \cdot m$. Si $f = p \cdot m = q \cdot m$, la $\lambda$-presentabilidad de $A'$ permite factorizar $p = x_{j,\lambda} \cdot \overline{p}$ y $q = x_{j,\lambda} \cdot \overline{q}$ para algún $j < \lambda$. Como $A$ es $\lambda$-presentable y $x_{j,\lambda} \cdot \overline{p} \cdot m = x_{j,\lambda} \cdot \overline{q} \cdot m$, existe $j_1 \ge j$ ($j_1 < \lambda$) con $x_{j,j_1} \cdot \overline{p} \cdot m = x_{j,j_1} \cdot \overline{q} \cdot m$. Entonces $x_{j_1,j_1+1}$ coiguala $x_{j,j_1} \cdot \overline{p}$ y $x_{j,j_1} \cdot \overline{q}$, de donde $p = q$.
+\end{proof}
+
+\begin{theorem}[Caracterización de clases de $\lambda$-ortogonalidad {\cite[1.39--1.40]{AR94}}]
+\label{thm:caract_lambda_ortogonalidad}
+Sea $\mathcal{K}$ una categoría localmente $\lambda$-presentable y $\mathcal{A} \subseteq \mathcal{K}$ una subcategoría plena. Las siguientes condiciones son equivalentes:
+\begin{compactenumi}
+    \item $\mathcal{A}$ es una clase de $\lambda$-ortogonalidad en $\mathcal{K}$;
+    \item $\mathcal{A}$ es una subcategoría reflexiva de $\mathcal{K}$ cerrada bajo colímites $\lambda$-dirigidos.
+\end{compactenumi}
+Además, implican que $\mathcal{A}$ es localmente $\lambda$-presentable.
+\end{theorem}
+
+\begin{proof}
+(i) $\Rightarrow$ (ii) se sigue de la \Cref{prop:clausura_ortogonal} y del \Cref{thm:construccion_reflexion}.
+
+(ii) $\Rightarrow$ (i): Para cada $K \in \Pres{\lambda}{\mathcal{K}}$, sea $r_K\colon K \to K^*$ su flecha de reflexión en $\mathcal{A}$. Si $(A_i \xrightarrow{a_i} A)$ es un colímite $\lambda$-dirigido en $\mathcal{A}$ (que también lo es en $\mathcal{K}$ por (ii)), cada $f\colon K^* \to A$ compone con $r_K$ factorizándose esencialmente único por algún $a_i$, y por la propiedad universal de $r_K$ se concluye que $K^*$ es $\lambda$-presentable en $\mathcal{A}$. Definimos el conjunto $\mathcal{M} = \{r_K \mid K \in \Pres{\lambda}{\mathcal{K}}\}$. Claramente $\mathcal{A} \subseteq \orth{\mathcal{M}}$ (salvo clausura bajo isomorfismos; en realidad $\mathcal{A}$ es cerrada bajo isomorfismos al ser reflexiva y $\mathcal{A}$-completa). Recíprocamente, si $K \in \orth{\mathcal{M}}$, expresando $K = \colim_{i \in I} K_i$ como colímite $\lambda$-dirigido de objetos $K_i \in \Pres{\lambda}{\mathcal{K}}$, la ortogonalidad de $K$ respecto a cada $r_{K_i}$ transforma el diagrama en un diagrama $\lambda$-dirigido $(K_i^*)$ en $\mathcal{A}$ con el mismo colímite $K$; al ser $\mathcal{A}$ cerrada bajo colímites $\lambda$-dirigidos, $K \in \mathcal{A}$. Por último, los objetos $K^*$ ($K \in \Pres{\lambda}{\mathcal{K}}$) forman un conjunto de objetos $\lambda$-presentables en $\mathcal{A}$ que generan $\mathcal{A}$ bajo colímites $\lambda$-dirigidos, y $\mathcal{A}$ es cocompleta por ser reflexiva en la categoría cocompleta $\mathcal{K}$; luego $\mathcal{A}$ es localmente $\lambda$-presentable.
+\end{proof}

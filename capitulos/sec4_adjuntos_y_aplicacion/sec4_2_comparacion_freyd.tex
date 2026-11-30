@@ -1,0 +1,32 @@
+%%----------------------------------------------------------------------
+%% capitulos/sec4_adjuntos_y_aplicacion/sec4_2_comparacion_freyd.tex
+%% Referencia base: [AR94, 0.7 y 1.66] | Objetivo 3
+%%----------------------------------------------------------------------
+\subsection{Comparación estructural con los teoremas de Freyd}
+\label{subsec:comparacion_freyd}
+
+El \Cref{thm:adjunto_lp} refina sustancialmente los teoremas clásicos de Freyd (\Cref{thm:freyd_general,thm:freyd_especial}) cuando se trabaja en categorías localmente presentables. En la Tabla~\ref{tab:comparacion_freyd_ar} se contrastan las hipótesis y el alcance de los tres resultados.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparación entre los teoremas de Freyd y el Teorema~1.66 de Adámek--Rosický.}
+    \label{tab:comparacion_freyd_ar}
+    \renewcommand{\arraystretch}{1.2}
+    \small
+    \begin{tabular}{@{}p{2.9cm}p{3.8cm}p{3.8cm}p{4.0cm}@{}}
+        \toprule
+        \textbf{Criterio} & \textbf{Freyd General} & \textbf{Freyd Especial} & \textbf{Adámek--Rosický (\cite[1.66]{AR94})} \\
+        \midrule
+        Hipótesis sobre $\mathcal{K}$ y $\mathcal{L}$ & $\mathcal{K}$ completa (sin hipótesis sobre $\mathcal{L}$) & $\mathcal{K}$ completa, buena potencia y con cogenerador & $\mathcal{K}$ y $\mathcal{L}$ localmente presentables \\
+        Hipótesis sobre el funtor $F$ & Preserva límites y cumple condición del conjunto solución & Preserva límites & Preserva límites y colímites $\lambda$-dirigidos para algún $\lambda$ \\
+        Papel de la cardinalidad & Externa y \emph{ad hoc} para construir el conjunto solución & Oculta en el cogenerador (no disponible en $\Grp$) & Absorbida internamente en $\Pres{\lambda}{\mathcal{K}}$ \\
+        Necesidad & Condición necesaria y suficiente & Condición necesaria y suficiente & Condición necesaria y suficiente \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Cabe destacar dos aspectos conceptuales clave:
+\begin{compactenumi}
+    \item \textbf{Absorción del conjunto solución:} En el Teorema General de Freyd, dado $L \in \Ob{\mathcal{L}}$ debe exhibirse a mano un conjunto de objetos $K_i$ tal que toda flecha $L \to FK$ factorice por algún $FK_i$. En categorías localmente presentables, cualquier objeto $K$ es colímite $\lambda$-dirigido de objetos de $\Pres{\lambda}{\mathcal{K}}$, de modo que basta tomar $\Pres{\lambda}{\mathcal{K}}$ como familia indexadora del conjunto solución siempre que $F$ preserve colímites $\lambda$-dirigidos y $L$ sea $\lambda$-presentable.
+    \item \textbf{Papel necesario de los colímites $\lambda$-dirigidos:} A diferencia de categorías cocompletas arbitrarias —donde existen adjuntos derechos que no preservan colímites $\lambda$-dirigidos para ningún $\lambda$ (\cite[Ejercicio~1.m(1)]{AR94})—, entre categorías localmente presentables \emph{todo} adjunto derecho preserva automáticamente colímites $\lambda$-dirigidos para algún $\lambda$, pues su adjunto izquierdo envía el conjunto pequeño $\Pres{\lambda_0}{\mathcal{L}}$ a objetos $\lambda$-presentables de $\mathcal{K}$ para un $\lambda$ suficientemente grande.
+\end{compactenumi}

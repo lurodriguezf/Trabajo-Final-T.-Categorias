@@ -1,0 +1,50 @@
+%%----------------------------------------------------------------------
+%% capitulos/sec2_localmente_presentables/sec2_3_densidad_completitud.tex
+%% Referencia base: [AR94, 1.22--1.28] | Objetivo 1
+%%----------------------------------------------------------------------
+\subsection{Subcategorías densas, el funtor canónico y completitud}
+\label{subsec:densidad_completitud}
+
+\begin{proposition}[Diagrama canónico respecto a $\Pres{\lambda}{\mathcal{K}}$ {\cite[Proposición~1.22]{AR94}}]
+\label{prop:canonico_lambda_filtrado}
+Para todo objeto $K$ de una categoría localmente $\lambda$-presentable $\mathcal{K}$, el diagrama canónico de $K$ respecto a $\Pres{\lambda}{\mathcal{K}}$ es $\lambda$-filtrado y $K$ es su colímite canónico.
+\end{proposition}
+
+\begin{proof}
+Por la \Cref{prop:colim_lambda_peq}, toda subcategoría $\mathcal{D}$ de $\comma{\Pres{\lambda}{\mathcal{K}}}{K}$ con menos de $\lambda$ morfismos tiene un colímite en $\mathcal{K}$ que pertenece (salvo isomorfismo) a $\Pres{\lambda}{\mathcal{K}}$, proporcionando un cocono compatible en $\comma{\Pres{\lambda}{\mathcal{K}}}{K}$; así, el diagrama canónico es $\lambda$-filtrado. Además, dado un diagrama $\lambda$-dirigido $D\colon (I,\le) \to \Pres{\lambda}{\mathcal{K}}$ con colímite $(D_i \xrightarrow{k_i} K)_{i \in I}$, la $\lambda$-presentabilidad de los objetos de $\Pres{\lambda}{\mathcal{K}}$ implica que los objetos $(D_i \xrightarrow{k_i} K)$ forman una subcategoría cofinal de $\comma{\Pres{\lambda}{\mathcal{K}}}{K}$ (\Cref{def:cofinal}), por lo que $K$ es también el colímite del diagrama canónico.
+\end{proof}
+
+\begin{definition}[Subcategoría densa y funtor canónico {\cite[1.23, 1.25]{AR94}}]
+\label{def:densa_canonico}
+Una subcategoría plena y pequeña $\mathcal{A}$ de $\mathcal{K}$ es \emph{densa} si todo objeto de $\mathcal{K}$ es un colímite canónico de objetos de $\mathcal{A}$. Asociamos a $\mathcal{A}$ el \emph{funtor canónico}
+\[
+    E\colon \mathcal{K} \longrightarrow \Sets^{\mathcal{A}^{\op}}, \qquad EK = \hom(-,K)|_{\mathcal{A}^{\op}}, \quad Ef = \hom(-,f)|_{\mathcal{A}^{\op}}.
+\]
+\end{definition}
+
+\begin{proposition}[Propiedades del funtor canónico {\cite[Proposiciones~1.26 y 1.27]{AR94}}]
+\label{prop:funtor_canonico}
+Sea $\mathcal{A}$ una subcategoría plena y pequeña de $\mathcal{K}$. Entonces:
+\begin{compactenumi}
+    \item $E\colon \mathcal{K} \to \Sets^{\mathcal{A}^{\op}}$ es pleno y fiel si y solo si $\mathcal{A}$ es densa;
+    \item $E$ preserva colímites $\lambda$-dirigidos si y solo si todo objeto de $\mathcal{A}$ es $\lambda$-presentable en $\mathcal{K}$;
+    \item si $\mathcal{K}$ es cocompleta, $E$ es un funtor adjunto a derecha.
+\end{compactenumi}
+\end{proposition}
+
+\begin{proof}
+(i) Las transformaciones naturales $EK \to EK'$ en $\Sets^{\mathcal{A}^{\op}}$ coinciden exactamente con los cocones compatibles del diagrama canónico de $K$ respecto a $\mathcal{A}$ con codominio $K'$; por ello, la biyección $\hom_{\mathcal{K}}(K,K') \isom \hom_{\Sets^{\mathcal{A}^{\op}}}(EK,EK')$ dada por $E$ equivale a que $K$ sea colímite canónico de $\comma{\mathcal{A}}{K}$.
+
+(ii) Dado un colímite $\lambda$-dirigido $(K_i \xrightarrow{k_i} K)_{i \in I}$ en $\mathcal{K}$, dado que los colímites en $\Sets^{\mathcal{A}^{\op}}$ se calculan objeto a objeto, $(EK_i \xrightarrow{Ek_i} EK)_{i \in I}$ es colímite en $\Sets^{\mathcal{A}^{\op}}$ si y solo si $(\hom(A,K_i) \to \hom(A,K))_{i \in I}$ es colímite en $\Sets$ para todo $A \in \Ob{\mathcal{A}}$, es decir, si y solo si cada $A \in \mathcal{A}$ es $\lambda$-presentable.
+
+(iii) Para cada prehaz $F\colon \mathcal{A}^{\op} \to \Sets$, sea $\mathcal{D}_F$ la categoría de pares $(A,a)$ con $A \in \Ob{\mathcal{A}}$, $a \in FA$ y morfismos $f\colon (A,a) \to (A',a')$ las flechas $f\colon A \to A'$ de $\mathcal{A}$ tales que $a = (Ff)(a')$. Si $K = \colim_{(A,a) \in \mathcal{D}_F} A$ en $\mathcal{K}$ con cocono colímite $(k_{A,a}\colon A \to K)$, la transformación natural $r\colon F \to EK$ definida por $r_A(a) = k_{A,a}$ es universal: toda transformación $r'\colon F \to E(K')$ define un cocono compatible $(A \xrightarrow{r'_A(a)} K')$, el cual factoriza únicamente por un morfismo $k\colon K \to K'$, verificándose $r' = E(k) \cdot r$. Así, $E$ admite adjunto a izquierda.
+\end{proof}
+
+\begin{corollary}[Completitud {\cite[Corolario~1.28]{AR94}}]
+\label{cor:completitud_lp}
+Toda categoría localmente presentable $\mathcal{K}$ es completa.
+\end{corollary}
+
+\begin{proof}
+Por las Proposiciones~\ref{prop:canonico_lambda_filtrado} y \ref{prop:funtor_canonico}, para $\mathcal{A} = \Pres{\lambda}{\mathcal{K}}$, $E$ identifica a $\mathcal{K}$ con una subcategoría plena y reflexiva de $\Sets^{\mathcal{A}^{\op}}$. Como $\Sets^{\mathcal{A}^{\op}}$ es completa (límites calculados puntualmente en $\Sets$) y toda subcategoría plena y reflexiva es cerrada bajo límites, $\mathcal{K}$ es completa.
+\end{proof}
